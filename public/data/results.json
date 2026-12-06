@@ -1,0 +1,56 @@
+{
+  "eyebrow": "Results · real numbers",
+  "title": "₹93.7L revenue from ₹11.7L ad spend.",
+  "note": "Live figures from a client's Meta Ads, CRM and payments dashboards. Client name kept private.",
+  "headline": [
+    { "label": "Revenue", "value": 93.7, "dec": 1, "pre": "₹", "suf": "L" },
+    { "label": "Ad spend", "value": 11.7, "dec": 1, "pre": "₹", "suf": "L" },
+    { "label": "ROAS", "value": 7.99, "dec": 2, "pre": "", "suf": "×", "glow": true }
+  ],
+  "groups": [
+    {
+      "title": "Reach",
+      "source": "Meta Ads",
+      "stats": [
+        { "label": "Impressions", "value": 2.8, "dec": 1, "pre": "", "suf": " Cr" },
+        { "label": "Reach", "value": 56.6, "dec": 1, "pre": "", "suf": "L" },
+        { "label": "Link clicks", "value": 1.5, "dec": 1, "pre": "", "suf": "L" },
+        { "label": "Frequency", "value": 4.89, "dec": 2, "pre": "", "suf": "" },
+        { "label": "CTR", "value": 0.53, "dec": 2, "pre": "", "suf": "%" },
+        { "label": "CPC", "value": 7.95, "dec": 2, "pre": "₹", "suf": "" },
+        { "label": "CPM", "value": 42.36, "dec": 2, "pre": "₹", "suf": "" },
+        { "label": "Ad spend", "value": 11.7, "dec": 1, "pre": "₹", "suf": "L" }
+      ]
+    },
+    {
+      "title": "Leads",
+      "source": "CRM",
+      "stats": [
+        { "label": "Total leads", "value": 25.4, "dec": 1, "pre": "", "suf": "K" },
+        { "label": "Unique numbers", "value": 21.8, "dec": 1, "pre": "", "suf": "K" },
+        { "label": "Prospects", "value": 7071, "dec": 0, "pre": "", "suf": "" },
+        { "label": "Leads called", "value": 23, "dec": 0, "pre": "", "suf": "K" },
+        { "label": "Lead → purchase", "value": 18.3, "dec": 1, "pre": "", "suf": " days", "note": "average, paid leads only" }
+      ]
+    },
+    {
+      "title": "Sales",
+      "source": "Payments",
+      "stats": [
+        { "label": "Revenue", "value": 93.7, "dec": 1, "pre": "₹", "suf": "L" },
+        { "label": "Paid customers", "value": 541, "dec": 0, "pre": "", "suf": "" },
+        { "label": "Average order value", "value": 17316, "dec": 0, "pre": "₹", "suf": "" }
+      ]
+    },
+    {
+      "title": "Efficiency",
+      "source": "Blended",
+      "stats": [
+        { "label": "Cost per lead", "value": 46, "dec": 0, "pre": "₹", "suf": "" },
+        { "label": "CAC", "value": 2167, "dec": 0, "pre": "₹", "suf": "" },
+        { "label": "ROAS", "value": 7.99, "dec": 2, "pre": "", "suf": "×" },
+        { "label": "Conversion rate", "value": 2.13, "dec": 2, "pre": "", "suf": "%" }
+      ]
+    }
+  ]
+}
