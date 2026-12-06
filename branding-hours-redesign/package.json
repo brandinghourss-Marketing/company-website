@@ -1,0 +1,12 @@
+{
+  "name": "branding-hours-website",
+  "private": true,
+  "type": "module",
+  "description": "Branding Hours (brandinghours.com) website redesign: static generator, 23 pages",
+  "scripts": {
+    "build": "node build.mjs",
+    "shoot": "node shoot.mjs",
+    "scenes-demo": "node make-scenes-demo.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
