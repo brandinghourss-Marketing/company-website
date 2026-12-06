@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+
+Host: https://brandinghours.com
+Sitemap: https://brandinghours.com/sitemap.xml

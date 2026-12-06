@@ -1,0 +1,101 @@
+{
+  "hero": {
+    "label": "Our Work",
+    "title": "Projects That Speak For Themselves",
+    "description": "From e-commerce to education, we craft digital experiences that drive real results."
+  },
+  "projects": [
+    {
+      "name": "Rangrez",
+      "url": "https://therangrez.com/",
+      "category": "Jewellery",
+      "description": "Lab-crafted crystal rings, earrings, necklaces and bangles for women. (E-Commerce) Store Made on Shopify",
+      "image": "/assets/portfolio/therangrez.jpg",
+      "isNew": true
+    },
+    {
+      "name": "Falcons Cart",
+      "url": "https://www.falconscart.com/",
+      "category": "E-commerce",
+      "description": "Dubai-based multi-category e-commerce marketplace.",
+      "image": "/assets/portfolio/falconscart.jpg"
+    },
+    {
+      "name": "Ikiriya",
+      "url": "https://ikiriya.com/",
+      "category": "Furniture & Decor",
+      "description": "Furniture store specializing in home furnishings and decor.",
+      "image": "/assets/portfolio/ikiriya.jpg"
+    },
+    {
+      "name": "Cepora",
+      "url": "https://cepora.in/",
+      "category": "Luxury Fragrances",
+      "description": "Luxury fragrance retailer with exclusive perfumes and attars.",
+      "image": "/assets/portfolio/cepora.jpg"
+    },
+    {
+      "name": "Cigar Conexion",
+      "url": "https://cigarconexion.in/",
+      "category": "Lifestyle",
+      "description": "Premium handmade cigar retailer with 100+ years of legacy.",
+      "image": "/assets/portfolio/cigarconexion.jpg"
+    },
+    {
+      "name": "Connecting Continents",
+      "url": "https://www.connectingcontinents.com/",
+      "category": "Real Estate",
+      "description": "Luxury real estate agency specializing in Dubai properties.",
+      "image": "/assets/portfolio/connectingcontinents.jpg"
+    },
+    {
+      "name": "Phonics Explorer",
+      "url": "https://www.phonicsexplorer.in/",
+      "category": "Education",
+      "description": "Jolly Phonics teacher training and literacy workshops.",
+      "image": "/assets/portfolio/phonicsexplorer.jpg"
+    },
+    {
+      "name": "Pavani Power Tech",
+      "url": "https://www.pavanipowertech.com/",
+      "category": "Industrial",
+      "description": "Diesel generator solutions — sales, rentals, and maintenance.",
+      "image": "/assets/portfolio/pavanipowertech.jpg"
+    },
+    {
+      "name": "BB Jewellers",
+      "url": "https://www.bbjewellers.in/",
+      "category": "Luxury Jewellery",
+      "description": "Handcrafted diamond, gold, and silver jewelry in Bangalore.",
+      "image": "/assets/portfolio/bbjewellers.jpg"
+    },
+    {
+      "name": "Null State",
+      "url": "https://nullstate.in/",
+      "category": "Fashion & Jewellery",
+      "description": "Handcrafted 18K gold-plated jewelry and accessories made in India. (E-Commerce) Store Made on Shopify",
+      "image": "/assets/portfolio/nullstate.jpg"
+    },
+    {
+      "name": "Ezylife Tech",
+      "url": "http://ezylifetech.com/",
+      "category": "Smart Home",
+      "description": "AI-powered robotic vacuum and mopping systems for modern homes.(E-Commerce) Store Made on Shopify",
+      "image": "/assets/portfolio/ezylifetech.jpg"
+    },
+    {
+      "name": "Ever Growwl",
+      "url": "https://www.evergrowwl.com/",
+      "category": "Pet Food & Nutrition",
+      "description": "Farm-fresh, natural dog treats and pet nutrition products.",
+      "offline": true
+    },
+    {
+      "name": "ZENB",
+      "url": "https://zenb.ae/",
+      "category": "Fashion",
+      "description": "Elegant fashion retailer specializing in sophisticated dresses for women in the UAE.",
+      "offline": true
+    }
+  ]
+}
