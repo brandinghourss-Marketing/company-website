@@ -23,11 +23,12 @@
  *   tiles   [{ icon | text, for: [step indexes that light it] }]   orbit tiles (none for kind 'card')
  *   kind    'press' | 'card' | 'count' | 'palm' | 'spark'           geometry + default hand pose
  *   hero    first thing on the page (eager hand image)
- *   scene   ReactNode or (step) => ReactNode: one stage-wide visual (e.g. <ServiceScene/>) instead of per-step visuals
+ *   scene   element or (step) => ReactNode: one stage-wide visual instead of per-step visuals. An element such as
+ *           <ServiceScene name="seo" /> gets step={current step} injected (function props only work from client parents)
  *   label, head (node above the steps), cta (node below), id, className, onStepChange(index, prev)
  * Events (bubble from the section, as in the prototype): 'flick:ready' { count }, 'flick:change' { index, prev }.
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { cloneElement, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import BhIcon from "@/Components/Icons/BhIcon";
 import "./flick.css";
 
@@ -293,7 +294,9 @@ export default function FlickStage({
   const prevPose = prev >= 0 ? poseOf(steps[prev]) || "" : "";
   const mv = MOVES[cur % MOVES.length];
   const beam = (cur % 2 ? 1 : -1) * (10 + ((cur * 23) % 34)) + cur * 9;
-  const sceneNode = typeof scene === "function" ? scene(cur) : scene;
+  // scene: an element (e.g. <ServiceScene name="seo" />, works from server pages) gets step={cur} injected;
+  // a function (client parents only) is called with the step
+  const sceneNode = typeof scene === "function" ? scene(cur) : isValidElement(scene) ? cloneElement(scene, { step: cur }) : scene;
   const layout = { press: "ring", count: "ring", spark: "ring", palm: "row" }[kind] || "none";
 
   return (
