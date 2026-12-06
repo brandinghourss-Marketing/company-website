@@ -166,6 +166,7 @@ html.flick .fs-nums{left:var(--pad);bottom:-.12em}
 
 /* ---------- fallback: no JS or reduced motion ---------- */
 html:not(.flick) .fstage{padding:40px 0}
+html:not(.flick) .fstage.is-hero{padding-top:calc(var(--head-h) + 32px)} /* header is fixed here, not sticky as in the prototype */
 html:not(.flick) .fs-in{max-width:1240px;margin:0 auto;padding:0 var(--pad);display:grid;gap:24px}
 html:not(.flick) .fs-vis-box{width:min(100%,360px)}
 html:not(.flick) .fs-orbit,html:not(.flick) .fs-beams,html:not(.flick) .fs-count,html:not(.flick) .fs-nums,html:not(.flick) .fs-slots,html:not(.flick) .fs-press{display:none}

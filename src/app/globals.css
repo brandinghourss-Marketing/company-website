@@ -348,6 +348,8 @@ html.lenis body {
   .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
   .mono { color: var(--mut); }
   .fineprint { font-size: 13px; color: var(--mut); margin-top: 18px; }
+  .crumbs { margin-bottom: 18px; }
+  .crumbs a { color: var(--accent); }
   /* exactly one accent word per big headline */
   .aw { font-family: var(--fa); font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: 0; line-height: .9; padding: 0 .06em 0 .02em;
     background: var(--grad2); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }

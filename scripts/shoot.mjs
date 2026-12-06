@@ -8,6 +8,8 @@
 //   --reduce               emulate prefers-reduced-motion
 //   --nojs                 JavaScript disabled
 //   --bottom               scroll to the end and capture the last viewport (footer)
+//   --flicktest            real wheel ticks / touch swipes on the first stage: each must land exactly one step on
+//   --menu                 390: open the mobile menu; 1440: hover the Services dropdown
 //   --scrolltest           scroll top to bottom, report stages + JS errors (no screenshots)
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -26,7 +28,7 @@ const widths = (opt('--w') || '390,1440').split(',').map(Number);
 let steps = null;
 if (opt('--steps')) { const [a, b] = opt('--steps').split('-').map(Number); steps = Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i); }
 const fsq = opt('--fs') ? `&fs=${opt('--fs')}` : '';
-const bottom = args.includes('--bottom'), full = args.includes('--full'), reduce = args.includes('--reduce'), nojs = args.includes('--nojs'), scrolltest = args.includes('--scrolltest');
+const flicktest = args.includes('--flicktest'), menu = args.includes('--menu'), bottom = args.includes('--bottom'), full = args.includes('--full'), reduce = args.includes('--reduce'), nojs = args.includes('--nojs'), scrolltest = args.includes('--scrolltest');
 
 // ---- static server for out/ (trailingSlash export: /x/ -> /x/index.html) ----
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml', '.mp4': 'video/mp4' };
@@ -90,6 +92,39 @@ for (const pg of pages) {
       const st = await ev(`[...document.querySelectorAll('.fstage')].map(s=>s.getAttribute('aria-label')+':'+s.querySelectorAll('.fs-step').length+(s.classList.contains('fs-ready')?' ready':' NOT READY')).join(', ')`);
       console.log(`${base}-${w} scrolled ${H}px; stages: ${st || 'none'}; JS errors: ${errors.length ? errors.splice(0).join(' | ') : 'none'}`);
       continue;
+    }
+    if (flicktest) {
+      errors.length = 0;
+      await send('Page.navigate', { url }); await sleep(2500);
+      const fsel = `document.querySelectorAll('.fstage')[${(+opt('--fs') || 1) - 1}]`;
+      await ev(`window.scrollTo({top:${fsel}.getBoundingClientRect().top+scrollY,behavior:'instant'})`); await sleep(800);
+      const state = () => ev(`(()=>{const s=${fsel};const r=s.getBoundingClientRect();const h=r.height/s.querySelectorAll('.fs-step').length;return {p:+(-r.top/h).toFixed(3),ctr:s.querySelector('.fs-ctr b')?.textContent}})()`);
+      const log = [JSON.stringify(await state())];
+      const mobile = w < 500;
+      for (const dir of [1, 1, 1, -1]) {
+        if (mobile) {
+          const y0 = 600, y1 = 600 - dir * 140;
+          await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 200, y: y0 }] });
+          for (let k = 1; k <= 6; k++) { await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 200, y: y0 + (y1 - y0) * k / 6 }] }); await sleep(16); }
+          await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        } else {
+          await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: dir * 120 });
+        }
+        await sleep(1600);
+        log.push((dir > 0 ? 'down ' : 'up ') + JSON.stringify(await state()));
+      }
+      console.log(`${base}-${w} flicktest: ${log.join(' -> ')} ${errors.length ? 'JS errors: ' + errors.splice(0).join(' | ') : ''}`);
+      continue;
+    }
+    if (menu) {
+      await send('Page.navigate', { url }); await sleep(2500);
+      if (w < 1080) await ev(`document.querySelector('.burger').click()`);
+      else { const r = await ev(`(()=>{const b=document.querySelector('.dd>a').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()`); await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: r[0], y: r[1] }); }
+      await sleep(900);
+      const shot = await send('Page.captureScreenshot', { format: 'png' });
+      const name = `${base}-${w}-menu${tag}.png`;
+      fs.writeFileSync(path.join(CHECKS, name), Buffer.from(shot.result.data, 'base64'));
+      report(name, await ev(OVERFLOW)); continue;
     }
     if (steps) {
       for (const n of steps) {
