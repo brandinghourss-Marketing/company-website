@@ -1,5 +1,9 @@
 import Link from "next/link";
 import data from "../../../public/data/caseStudies.json";
+import FlickStage from "@/Components/Flick/FlickStage";
+import PageShell from "@/Components/InnerPages/PageShell";
+import JsonLd from "@/Components/InnerPages/JsonLd";
+import BhIcon from "@/Components/Icons/BhIcon";
 
 export const metadata = {
   title: "Case Studies | Client Results & Success Stories | Branding Hours",
@@ -24,63 +28,66 @@ const breadcrumbSchema = {
   ],
 };
 
+const SOON_TITLE = "Case studies coming soon";
+const SOON_TEXT =
+  "We're putting together detailed stories of the results we've delivered. In the meantime, explore our work or get in touch to discuss your project.";
+
 export default function CaseStudiesPage() {
+  // only published studies are listed (and only they may appear in the hero)
   const studies = data.studies.filter((s) => s.published);
 
-  return (
-    <main className="pt-28 md:pt-32 pb-20 md:pb-28 px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-14 md:mb-20">
-          <p className="section-label mb-4">{data.hero.label}</p>
-          <h1 className="text-display-lg text-neutral-900 mb-5">{data.hero.title}</h1>
-          <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-            {data.hero.description}
-          </p>
-        </div>
+  const steps = [
+    { tag: "h1", kicker: data.hero.label, title: data.hero.title, aw: "Results", sub: data.hero.description, icon: "spark" },
+    ...(studies.length
+      ? studies.slice(0, 2).map((s) => ({ kicker: s.industry, title: s.client, sub: s.summary, icon: "book", link: { href: `/case-studies/${s.slug}/`, label: "Read case study" } }))
+      : [{ kicker: data.hero.label, title: SOON_TITLE, sub: SOON_TEXT, icon: "clock", link: { href: "/portfolio/", label: "View Our Portfolio" } }]),
+    { kicker: "Start Your Project", title: "Want results like these?", sub: SOON_TEXT, icon: "arrow", link: { href: "/contact/", label: "Contact Us" } },
+  ];
+  const tiles = steps.map((s, i) => ({ icon: s.icon, for: [i] }));
 
-        {studies.length === 0 ? (
-          <div className="max-w-xl mx-auto text-center bg-neutral-50 border border-neutral-200 rounded-2xl px-6 py-14 flex flex-col items-center gap-5">
-            <h2 className="text-2xl font-semibold font-display text-neutral-900">Case studies coming soon</h2>
-            <p className="text-neutral-600">
-              We&apos;re putting together detailed stories of the results we&apos;ve delivered. In the
-              meantime, explore our work or get in touch to discuss your project.
-            </p>
-            <div className="flex flex-wrap gap-3 justify-center">
-              <Link href="/portfolio" className="btn-gradient-filled text-base">View Our Portfolio</Link>
-              <Link href="/contact" className="inline-flex items-center px-5 py-2.5 rounded-full border border-neutral-300 text-neutral-700 hover:border-neutral-500 transition-colors text-sm font-semibold">
-                Contact Us
-              </Link>
+  return (
+    <PageShell>
+      <JsonLd data={breadcrumbSchema} />
+      <FlickStage label={data.hero.title} kind="press" hero tiles={tiles} steps={steps} />
+
+      <section className="sec">
+        <div className="wrap">
+          {studies.length === 0 ? (
+            <div className="glass ip-band reveal">
+              <p className="eyebrow">{data.hero.label}</p>
+              <h2 className="h-lg">{SOON_TITLE}</h2>
+              <p className="lead">{SOON_TEXT}</p>
+              <div className="row-btns">
+                <Link href="/portfolio/" className="btn btn-primary">
+                  View Our Portfolio <BhIcon name="arrow" />
+                </Link>
+                <Link href="/contact/" className="btn btn-ghost">
+                  Contact Us <BhIcon name="right" />
+                </Link>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {studies.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/case-studies/${s.slug}`}
-                className="group flex flex-col rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm hover:shadow-lg hover:border-neutral-300 transition-all"
-              >
-                <div className="h-48 overflow-hidden bg-neutral-100 flex items-center justify-center">
-                  <img src={s.image} alt={s.client} className="w-full h-full object-contain p-8 group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex flex-col flex-1 p-6">
-                  <span className="inline-block w-fit px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-accent-electric/10 text-accent-electric mb-3">
-                    {s.industry}
-                  </span>
-                  <h2 className="text-xl font-semibold text-neutral-900 font-display mb-2 group-hover:text-accent-electric transition-colors">
-                    {s.client}
-                  </h2>
-                  <p className="text-neutral-500 text-sm leading-relaxed">{s.summary}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
-    </main>
+          ) : (
+            <div className="ip-grid g2">
+              {studies.map((s) => (
+                <Link key={s.slug} href={`/case-studies/${s.slug}/`} className="glass card ip-post reveal">
+                  <div className="ip-post-vis">
+                    <span className="giant-num" aria-hidden="true">
+                      {s.client.charAt(0)}
+                    </span>
+                    <span className="tile">
+                      <BhIcon name="spark" />
+                    </span>
+                  </div>
+                  <p className="mono">{s.industry}</p>
+                  <h2>{s.client}</h2>
+                  <p>{s.summary}</p>
+                  <span className="ip-more mono">Read case study →</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </PageShell>
   );
 }
