@@ -1,42 +1,69 @@
-import { Geist, Geist_Mono, Space_Grotesk, Unbounded, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/Components/Header/Header";
 import Footer from "@/Components/Footer/Footer";
 import SmoothScroll from "@/Components/SmoothScroll/SmoothScroll";
+import RevealObserver from "@/Components/Reveal/RevealObserver";
 
-const geistSans = Geist({
+// Fonts are self-hosted (src/app/fonts/, Google Fonts woff2 files, latin subset) so a build never has to reach
+// fonts.googleapis.com. Variable fonts: one file covers every weight.
+// Unbounded and Geist also get a latin-ext file (₹ and other currency signs live there). Those faces carry a
+// unicode-range, so browsers only fetch them for pages that use such a character; globals.css lists the -ext
+// family first in --fh / --fb (it covers nothing else, so every other character falls through to the latin face).
+const geistSans = localFont({
+  src: "./fonts/Geist-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+});
+const geistExt = localFont({
+  src: "./fonts/Geist-latin-ext.woff2",
+  weight: "100 900",
+  variable: "--font-geist-ext",
+  // latin-ext range only (font loader options must be literals)
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
+  preload: false,
+  adjustFontFallback: false,
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono-latin.woff2",
+  weight: "400 500",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 // Headlines (redesign): Unbounded 300-500
-const unbounded = Unbounded({
+const unbounded = localFont({
+  src: "./fonts/Unbounded-latin.woff2",
+  weight: "300 500",
   variable: "--font-unbounded",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+});
+const unboundedExt = localFont({
+  src: "./fonts/Unbounded-latin-ext.woff2",
+  weight: "300 500",
+  variable: "--font-unbounded-ext",
+  // latin-ext range only (font loader options must be literals)
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 // The one accent word per big headline: Instrument Serif italic
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
+const instrumentSerif = localFont({
+  src: "./fonts/InstrumentSerif-Italic-latin.woff2",
   weight: "400",
   style: "italic",
+  variable: "--font-instrument",
 });
 
 // Space Grotesk: legacy display font, and the type inside the SVG service scenes
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-latin.woff2",
+  weight: "300 700",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
 });
+
+const fontVars = [geistSans, geistExt, geistMono, unbounded, unboundedExt, instrumentSerif, spaceGrotesk].map((f) => f.variable).join(" ");
 
 // html.js = JS ran; html.flick = flick stages run pinned (off for prefers-reduced-motion and without JS,
 // where they fall back to stacked sections). Runs before paint so there is no layout jump.
@@ -135,7 +162,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       // font variables on <html> so the :root tokens (--fh, --fb, --fm, --fa) can resolve them
-      className={`${geistSans.variable} ${geistMono.variable} ${unbounded.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable}`}
+      className={fontVars}
       suppressHydrationWarning
     >
       <head>
@@ -174,6 +201,8 @@ export default function RootLayout({ children }) {
           />
         </noscript>
 
+        {/* adds .in to .reveal elements and counts up [data-count] numbers on every page */}
+        <RevealObserver />
         <SmoothScroll>
           <Header />
           {children}
