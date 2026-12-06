@@ -19,7 +19,7 @@ const NAV = [
 
 // Pages whose first section is dark and runs under the header. Everywhere else (legacy white pages)
 // the header is solid from the top.
-const OVERLAY = ["/", "/redesign-demo/"];
+const OVERLAY = ["/"];
 const norm = (p) => (p.endsWith("/") ? p : p + "/");
 
 export default function Header() {
