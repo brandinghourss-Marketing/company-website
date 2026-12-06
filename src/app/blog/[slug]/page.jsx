@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }) {
     publisher: {
       "@type": "Organization",
       name: "Branding Hours",
-      logo: { "@type": "ImageObject", url: "https://brandinghours.com/assets/common/logo6.png" },
+      logo: { "@type": "ImageObject", url: "https://brandinghours.com/assets/brand/logo-on-white.jpeg" },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": `https://brandinghours.com/blog/${slug}` },
   };

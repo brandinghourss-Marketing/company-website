@@ -1,4 +1,4 @@
-import { Geist, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk, Unbounded, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/Components/Header/Header";
@@ -10,11 +10,37 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+// Headlines (redesign): Unbounded 300-500
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
+// The one accent word per big headline: Instrument Serif italic
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
+// Space Grotesk: legacy display font, and the type inside the SVG service scenes
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
+
+// html.js = JS ran; html.flick = flick stages run pinned (off for prefers-reduced-motion and without JS,
+// where they fall back to stacked sections). Runs before paint so there is no layout jump.
+const htmlFlags = `document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('flick')`;
 
 export const metadata = {
   title: "Branding Hours | Digital Marketing & Branding Agency India",
@@ -24,8 +50,8 @@ export const metadata = {
     google: "K9SGC_XvCAr1rRz5Oy1lNROBCxUIPdQTKE_9nbWCVuY",
   },
   icons: {
-    icon: "/assets/common/logo6.png",
-    apple: "/assets/common/logo6.png",
+    icon: "/assets/brand/mark.png",
+    apple: "/assets/brand/mark.png",
   },
   openGraph: {
     siteName: "Branding Hours",
@@ -39,7 +65,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Branding Hours",
   url: "https://brandinghours.com",
-  logo: "https://brandinghours.com/assets/common/logo6.png",
+  logo: "https://brandinghours.com/assets/brand/logo-on-white.jpeg",
   description: "Full-service digital growth agency offering SEO, AEO, GEO, Social Media Marketing, Paid Media Marketing, Website Development, Branding, Hotstar Marketing, and Influencer Marketing.",
   telephone: "+91-9871741353",
   email: "contact@brandinghours.com",
@@ -76,7 +102,7 @@ const localBusinessSchema = {
   "@type": "ProfessionalService",
   "@id": "https://brandinghours.com/#localbusiness",
   name: "Branding Hours",
-  image: "https://brandinghours.com/assets/common/logo6.png",
+  image: "https://brandinghours.com/assets/brand/logo-on-white.jpeg",
   url: "https://brandinghours.com",
   telephone: "+91-9871741353",
   email: "contact@brandinghours.com",
@@ -106,8 +132,9 @@ const localBusinessSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: htmlFlags }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -130,7 +157,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${spaceGrotesk.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${unbounded.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} antialiased`}
       >
         {/* Google Tag Manager (noscript) */}
         <noscript>

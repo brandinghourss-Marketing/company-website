@@ -39,6 +39,37 @@
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display);
 
+  /* ---- redesign (2026-12) tokens: bg-void, text-sec, border-rim, font-head, text-svc-seo ... ---- */
+  --font-head: var(--font-unbounded), var(--font-display), system-ui, sans-serif;
+  --font-accent: var(--font-instrument), Georgia, serif;
+  --color-void: #010A1C;
+  --color-navy: #021430;
+  --color-navy2: #041E42;
+  --color-navy3: #0A2A5E;
+  --color-ink-violet: #1B1450;
+  --color-electric: #4F7CFF;
+  --color-cyan: #00D4FF;
+  --color-gold: #F5A623;
+  --color-coral: #FF6B6B;
+  --color-violet: #8B5CF6;
+  --color-txt: #EEF3FF;
+  --color-sec: #A9B6D6;
+  --color-mut: #6B7AA3;
+  --color-rim: rgba(190, 210, 255, 0.14);
+  --color-glass: rgba(10, 30, 70, 0.38);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-svc-seo: #00D4FF;
+  --color-svc-social: #FF6B9A;
+  --color-svc-paid: #F5A623;
+  --color-svc-web: #4F7CFF;
+  --color-svc-web2: #2EE6C9;
+  --color-svc-branding: #8B5CF6;
+  --color-svc-photo: #FF9F6B;
+  --color-svc-ott: #6366F1;
+  --color-svc-influencer: #E14BD8;
+  --radius-card: 22px;
+
   --color-navy-950: #021430;
   --color-navy-900: #041E42;
   --color-navy-800: #0A2A5E;
@@ -59,7 +90,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns body into a scroll container and breaks position:sticky (flick stages) */
+  overflow-x: clip;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 button {
@@ -232,4 +269,121 @@ html.lenis body {
   background: linear-gradient(to bottom right, #dbeafe, #e0e7ff, #f1f5f9);
   padding: 2rem;
   border-radius: 1rem;
+}
+
+/* =====================================================================
+   REDESIGN 2026-12 design system (ported from branding-hours-redesign/src/site.css)
+   Tokens live in :root so plain CSS (flick.css, scenes.css, header/footer) can use them;
+   the same values are exposed to Tailwind through @theme above.
+   Page base (dark space background, Unbounded headings) is opt-in with .bh-page until every
+   page is migrated; legacy pages keep the white body.
+   ===================================================================== */
+:root {
+  --void: #010A1C; --navy: #021430; --navy2: #041E42; --navy3: #0A2A5E; --violet: #1B1450;
+  --blue: #4F7CFF; --cyan: #00D4FF; --gold: #F5A623; --coral: #FF6B6B;
+  --txt: #EEF3FF; --sec: #A9B6D6; --mut: #6B7AA3;
+  --rim: rgba(190, 210, 255, .14); --glass: rgba(10, 30, 70, .38);
+  --grad: linear-gradient(90deg, #4F7CFF, #00D4FF);          /* buttons */
+  --grad2: linear-gradient(100deg, #4F7CFF, #8B5CF6);        /* secondary: accent word, numerals */
+  --r: 22px; --pad: 20px;
+  --fh: var(--font-unbounded), var(--font-display), system-ui, sans-serif;  /* headlines */
+  --fb: var(--font-geist-sans), system-ui, sans-serif;                      /* body */
+  --fm: var(--font-geist-mono), ui-monospace, monospace;                    /* labels */
+  --fa: var(--font-instrument), Georgia, serif;                             /* the accent word */
+  --fs: var(--font-display), system-ui, sans-serif;                         /* Space Grotesk: SVG scenes only */
+  /* page accent: drives glow, active tiles, eyebrows, dots, counter, beams. .svc-* overrides it. */
+  --accent: var(--cyan); --accent2: var(--blue);
+  --head-h: 70px; /* Header.jsx measures the real height */
+}
+@media (min-width: 700px) { :root { --pad: 32px; } }
+@media (min-width: 1080px) { :root { --pad: 40px; --head-h: 88px; } }
+
+/* per-service accents (same values as scenes-data.js) */
+.svc-seo { --accent: #00D4FF; --accent2: #4F7CFF; }
+.svc-social { --accent: #FF6B9A; --accent2: #8B5CF6; }
+.svc-paid { --accent: #F5A623; --accent2: #FF6B6B; }
+.svc-web { --accent: #4F7CFF; --accent2: #2EE6C9; }
+.svc-branding { --accent: #8B5CF6; --accent2: #4F7CFF; }
+.svc-photo { --accent: #FF9F6B; --accent2: #FF6B9A; }
+.svc-ott { --accent: #6366F1; --accent2: #F5A623; }
+.svc-influencer { --accent: #E14BD8; --accent2: #8B5CF6; }
+
+/* ---------- page base (opt-in) ---------- */
+.bh-page { position: relative; isolation: isolate; background: var(--void); color: var(--txt); font: 400 16px/1.6 var(--fb); -webkit-font-smoothing: antialiased; }
+.bh-page a { color: inherit; text-decoration: none; }
+.bh-page p { margin: 0 0 1em; }
+.bh-page h1, .bh-page h2, .bh-page h3 { font-family: var(--fh); font-weight: 300; margin: 0 0 .5em; letter-spacing: -.03em; line-height: 1.12; }
+.bh-page h3 { font-weight: 400; font-size: 1.1rem; letter-spacing: -.02em; line-height: 1.3; }
+.bh-page :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+/* fixed space background (stars + glows). Render <div className="sky" aria-hidden /> inside .bh-page */
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+   radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55), transparent 60%),
+   radial-gradient(1px 1px at 72% 12%, rgba(255,255,255,.4), transparent 60%),
+   radial-gradient(1px 1px at 38% 64%, rgba(255,255,255,.35), transparent 60%),
+   radial-gradient(1.5px 1.5px at 86% 46%, rgba(160,220,255,.5), transparent 60%),
+   radial-gradient(1px 1px at 22% 84%, rgba(255,255,255,.35), transparent 60%),
+   radial-gradient(1px 1px at 58% 32%, rgba(255,255,255,.3), transparent 60%),
+   radial-gradient(1px 1px at 92% 88%, rgba(255,255,255,.35), transparent 60%),
+   radial-gradient(60% 50% at 85% 0%, rgba(79,124,255,.22), transparent 70%),
+   radial-gradient(50% 60% at 0% 60%, rgba(60,40,160,.22), transparent 70%),
+   radial-gradient(70% 60% at 50% 110%, rgba(10,42,94,.7), transparent 70%),
+   linear-gradient(180deg, #010A1C 0%, #021430 45%, #0B0E36 100%);
+  background-size: 330px 330px, 410px 410px, 370px 370px, 520px 520px, 290px 290px, 450px 450px, 610px 610px, 100% 100%, 100% 100%, 100% 100%, 100% 100%; }
+
+@layer components {
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+  .narrow { max-width: 880px; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--cyan); color: var(--void); padding: 8px 14px; border-radius: 99px; }
+  .skip:focus { left: 8px; }
+
+  /* type */
+  .h-hero { font-family: var(--fh); font-size: clamp(32px, 7vw, 72px); line-height: 1.08; font-weight: 300; letter-spacing: -.03em; max-width: 13em; }
+  .h-xl { font-family: var(--fh); font-weight: 300; font-size: clamp(28px, 5vw, 60px); line-height: 1.1; letter-spacing: -.03em; overflow-wrap: break-word; }
+  .h-lg { font-family: var(--fh); font-weight: 300; font-size: clamp(23px, 3.3vw, 42px); line-height: 1.15; letter-spacing: -.03em; margin: 0 0 .5em; overflow-wrap: break-word; }
+  .lead { color: var(--sec); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; max-width: 40em; }
+  .eyebrow, .mono { font-family: var(--fm); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .mono { color: var(--mut); }
+  .fineprint { font-size: 13px; color: var(--mut); margin-top: 18px; }
+  /* exactly one accent word per big headline */
+  .aw { font-family: var(--fa); font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: 0; line-height: .9; padding: 0 .06em 0 .02em;
+    background: var(--grad2); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font: 500 15px/1 var(--fb); border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; text-decoration: none; }
+  .btn .ic { width: 16px; height: 16px; }
+  .btn-primary { background: var(--grad); color: #021430; box-shadow: 0 8px 30px -8px rgba(0,212,255,.55); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px -8px rgba(0,212,255,.75); }
+  .btn-ghost { background: rgba(255,255,255,.04); color: var(--txt); border: 1px solid var(--rim); }
+  .btn-ghost:hover { background: rgba(255,255,255,.09); }
+  .row-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+
+  /* glass */
+  .glass { background: linear-gradient(160deg, rgba(40,70,140,.22), rgba(6,18,48,.5)); border: 1px solid var(--rim); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 20px 50px -30px rgba(0,0,0,.8); }
+  .card { border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; position: relative; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .card p { color: var(--sec); font-size: 15px; }
+  a.card:hover, .card.is-active { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent), 0 0 50px -10px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .card.is-active { background: linear-gradient(160deg, rgba(79,124,255,.38), rgba(8,30,80,.55)); }
+  a.card:hover { transform: translateY(-3px); }
+  .tile { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(160deg, rgba(79,124,255,.35), rgba(10,30,80,.6)); border: 1px solid rgba(190,210,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.15); color: #CFE6FF; flex: none; }
+  .tile .ic { width: 22px; height: 22px; }
+  .is-active .tile, a.card:hover .tile { background: linear-gradient(160deg, #7FE8FF, #2BB8FF); color: #021430; box-shadow: 0 0 24px rgba(0,212,255,.7); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+  .chip { display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--rim); background: rgba(255,255,255,.04); font-size: 14px; color: var(--txt); }
+  a.chip:hover { border-color: var(--cyan); }
+  .giant-num { font: 300 60px/1 var(--fh); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(150,200,255,.45); display: block; margin-bottom: 10px; }
+  .sec { padding: 56px 0; }
+  @media (min-width: 1080px) { .sec { padding: 90px 0; } .card { padding: 28px; } }
+
+  /* reveal on scroll (add .in) */
+  html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  html.js .reveal.in { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+  .bh-page *, .site-head *, .site-foot * { transition: none !important; animation: none !important; }
 }
