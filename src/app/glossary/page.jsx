@@ -1,5 +1,10 @@
 import Link from "next/link";
 import glossary from "../../../public/data/glossary.json";
+import FlickStage from "@/Components/Flick/FlickStage";
+import PageShell from "@/Components/InnerPages/PageShell";
+import JsonLd from "@/Components/InnerPages/JsonLd";
+import BhIcon from "@/Components/Icons/BhIcon";
+import { slugify } from "@/Components/InnerPages/helpers";
 
 export const metadata = {
   title: "Digital Marketing Glossary | SEO, Paid Media & Analytics Terms | Branding Hours",
@@ -42,75 +47,61 @@ const breadcrumbSchema = {
   ],
 };
 
+const CAT_ICON = { "Search & AI": "search", "Paid Media": "mega", "Social & Content": "insta", "Web & Analytics": "code" };
+
 export default function GlossaryPage() {
   const byCategory = CATEGORY_ORDER.map((cat) => ({
     category: cat,
     terms: glossary.terms.filter((t) => t.category === cat),
   })).filter((g) => g.terms.length > 0);
 
+  // hero: the H1, then one step per category (prototype glossary.html)
+  const steps = [
+    { tag: "h1", kicker: "Resources", title: glossary.title, aw: "Glossary", sub: glossary.description, icon: "book" },
+    ...byCategory.map((g) => ({
+      kicker: `${g.terms.length} terms`,
+      title: g.category,
+      sub: `${g.terms[0].term}: ${g.terms[0].definition}`,
+      icon: CAT_ICON[g.category] || "spark",
+      info: { label: "Terms", items: g.terms.slice(0, 4).map((t) => t.term) },
+      link: { href: `#${slugify(g.category)}`, label: `All ${g.category} terms` },
+    })),
+  ];
+  const tiles = steps.map((s, i) => ({ icon: s.icon, for: [i] }));
+
   return (
-    <main className="pt-28 md:pt-32 pb-20 md:pb-28 px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSetSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+    <PageShell>
+      <JsonLd data={[definedTermSetSchema, breadcrumbSchema]} />
+      <FlickStage label={glossary.title} kind="press" hero tiles={tiles} steps={steps} />
 
-      <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <p className="section-label mb-4">Resources</p>
-          <h1 className="text-display-lg text-neutral-900 mb-5">{glossary.title}</h1>
-          <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-            {glossary.description}
-          </p>
-        </div>
+      <section className="sec ip-sec-tight">
+        <div className="wrap">
+          {/* Category jump nav */}
+          <nav className="chips ip-gnav" aria-label="Glossary categories">
+            {byCategory.map((g) => (
+              <a key={g.category} className="chip" href={`#${slugify(g.category)}`}>
+                {g.category} <span className="mono">{g.terms.length}</span>
+              </a>
+            ))}
+          </nav>
 
-        {/* Category jump nav */}
-        <nav className="flex flex-wrap justify-center gap-2 mb-14" aria-label="Glossary categories">
+          {/* Term groups */}
           {byCategory.map((g) => (
-            <a
-              key={g.category}
-              href={`#${slugifyCategory(g.category)}`}
-              className="px-4 py-2 rounded-full border border-neutral-200 text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-900 transition-colors"
-            >
-              {g.category}
-            </a>
-          ))}
-        </nav>
-
-        {/* Term groups */}
-        <div className="flex flex-col gap-16">
-          {byCategory.map((g) => (
-            <section key={g.category} id={slugifyCategory(g.category)} className="scroll-mt-28">
-              <h2 className="text-display-md text-neutral-900 mb-8 pb-3 border-b border-neutral-200">
+            <section key={g.category} id={slugify(g.category)} className="ip-gcat" aria-labelledby={`${slugify(g.category)}-h`}>
+              <p className="eyebrow">{g.terms.length} terms</p>
+              <h2 id={`${slugify(g.category)}-h`} className="h-lg reveal">
                 {g.category}
               </h2>
-              <dl className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              <dl className="ip-grid g2">
                 {g.terms.map((t) => (
-                  <div key={t.slug} id={t.slug} className="scroll-mt-28">
-                    <dt className="font-semibold text-neutral-900 text-lg mb-2 flex items-start gap-2">
-                      <span
-                        className="mt-2 flex-shrink-0 w-2 h-2 rounded-full"
-                        style={{ background: "var(--gradient-accent)" }}
-                      />
-                      {t.term}
-                    </dt>
-                    <dd className="text-neutral-600 leading-relaxed text-[15px] pl-4">
-                      {t.definition}
+                  <div key={t.slug} id={t.slug} className="glass card ip-term reveal">
+                    <dt>{t.term}</dt>
+                    <dd>
+                      <p>{t.definition}</p>
                       {t.service && (
-                        <>
-                          {" "}
-                          <Link
-                            href={`/services/${t.service}`}
-                            className="text-blue-600 font-medium hover:underline whitespace-nowrap"
-                          >
-                            Learn more →
-                          </Link>
-                        </>
+                        <Link className="ip-more mono" href={`/services/${t.service}/`}>
+                          Learn more →
+                        </Link>
                       )}
                     </dd>
                   </div>
@@ -118,26 +109,20 @@ export default function GlossaryPage() {
               </dl>
             </section>
           ))}
-        </div>
 
-        {/* CTA */}
-        <div className="mt-20 text-center flex flex-col items-center gap-5 bg-neutral-50 border border-neutral-200 rounded-2xl px-6 py-12">
-          <p className="section-label">Put these into practice</p>
-          <h2 className="text-display-md text-neutral-900 max-w-xl">
-            Need help turning these concepts into real growth?
-          </h2>
-          <Link href="/contact" className="btn-gradient-filled text-base group mt-2">
-            Book a Free Consultation
-            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path d="M7 17L17 7M17 7H7M17 7v10" />
-            </svg>
-          </Link>
+          {/* CTA */}
+          <div className="glass ip-band reveal">
+            <p className="eyebrow">Put these into practice</p>
+            <h2 className="h-lg">Need help turning these concepts into real growth?</h2>
+            <div className="row-btns">
+              <Link className="btn btn-primary" href="/contact/">
+                Book a Free Consultation <BhIcon name="arrow" />
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </PageShell>
   );
 }
 
-function slugifyCategory(cat) {
-  return cat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}

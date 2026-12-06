@@ -46,7 +46,7 @@ export function countrySchemas(code) {
       "@id": `${url}#localbusiness`,
       name: "Branding Hours",
       url,
-      image: `${BASE_URL}/assets/common/logo6.png`,
+      image: `${BASE_URL}/assets/brand/logo-on-white.jpeg`,
       telephone: "+91-9871741353",
       email: "contact@brandinghours.com",
       priceRange: "$$",

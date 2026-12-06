@@ -1,0 +1,83 @@
+/* Services hub + service pages. Ported from branding-hours-redesign/src/site.css (split, grid, inc, staff, faq,
+   form, cards) with an sv- prefix so it cannot clash with other pages. Tokens and .glass/.card/.tile/.btn/.chip/
+   .eyebrow/.aw/.reveal come from globals.css. --accent is the page's service accent (.svc-* wrapper). */
+
+.sv-page strong { color: var(--txt); font-weight: 500; }
+
+/* layout */
+.sv-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 28px; }
+.sv-split, .sv-split-faq { display: grid; gap: 32px; align-items: center; }
+.sv-split > *, .sv-split-faq > *, .sv-grid > * { min-width: 0; }
+.sv-split-faq { align-items: start; }
+
+/* what is it */
+.sv-img { margin: 0; border-radius: var(--r); overflow: hidden; padding: 8px; max-width: 520px; justify-self: center; width: 100%; }
+.sv-img img { border-radius: 16px; width: 100%; height: auto; display: block; }
+
+/* what's included */
+.sv-inc { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+.sv-inc li { display: flex; gap: 16px; align-items: center; border-radius: 16px; padding: 16px 18px; font-size: 16px; line-height: 1.4; }
+.sv-inc .mono { color: var(--accent); flex: none; }
+
+/* staff augmentation (web dev) */
+.sv-staff { display: grid; gap: 28px; padding: 28px; }
+.sv-staff .chips { margin-bottom: 0; }
+.sv-stack { list-style: none; padding: 0; margin: 14px 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sv-stack li { padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(190, 210, 255, .25); background: rgba(2, 20, 48, .5); font: 400 14px var(--fm); }
+
+/* cards */
+.sv-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; gap: 12px; }
+.sv-card h3 { font-size: clamp(18px, 1.9vw, 24px); font-weight: 300; }
+.sv-card p { font-size: 14.5px; }
+.sv-more { display: inline-block; margin-top: auto; padding-top: 14px; color: var(--txt); }
+a.card:hover .sv-more { color: var(--accent); }
+.sv-ind h3 { font-size: 19px; }
+.sv-rel h3 { margin-top: 22px; font-size: 19px; font-weight: 300; }
+/* the tile lights in the card's own accent instead of the global cyan */
+.sv-page a.card:hover .tile { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 55%, #fff), var(--accent)); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 70%, transparent); }
+
+/* faq accordion (details/summary: works without JS) */
+.sv-faq { display: flex; flex-direction: column; gap: 12px; }
+.sv-acc { border-radius: 18px; }
+.sv-acc summary { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 22px; cursor: pointer; list-style: none; font: 400 15px/1.45 var(--fh); }
+.sv-acc summary::-webkit-details-marker { display: none; }
+.sv-acc-ic { width: 20px; height: 20px; color: var(--accent); flex: none; transition: transform .3s; }
+.sv-acc[open] .sv-acc-ic { transform: rotate(45deg); }
+.sv-acc[open] { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.sv-acc-body { padding: 0 22px 6px; color: var(--sec); font-size: 15px; }
+
+/* CTA + form */
+.sv-cta { scroll-margin-top: var(--head-h); }
+.sv-regions-label { margin: 32px 0 0; }
+.sv-form { gap: 14px; }
+.sv-form h3 { font-size: 20px; font-weight: 300; margin-bottom: 0; }
+.sv-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--sec); }
+.sv-frow { display: grid; gap: 14px; }
+.sv-form input, .sv-form select, .sv-form textarea { font: 400 16px var(--fb); color: var(--txt); background: rgba(1, 10, 28, .55); border: 1px solid var(--rim); border-radius: 12px; padding: 13px 14px; width: 100%; min-width: 0; }
+.sv-form textarea { resize: vertical; }
+.sv-form input::placeholder, .sv-form textarea::placeholder { color: var(--mut); }
+.sv-form select option { background: #041E42; }
+.sv-form input:focus, .sv-form select:focus, .sv-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.sv-form .btn { margin-top: 6px; align-self: flex-start; }
+.sv-form .fineprint { margin: 0; }
+
+@media (max-width: 420px) {
+  .sv-page .row-btns .btn { white-space: normal; text-align: center; }
+  .sv-form .btn { align-self: stretch; }
+}
+
+@media (min-width: 700px) {
+  .sv-grid.g2, .sv-grid.g3, .sv-grid.g4 { grid-template-columns: 1fr 1fr; }
+  .sv-inc { grid-template-columns: 1fr 1fr; }
+  .sv-frow { grid-template-columns: 1fr 1fr; }
+  .sv-staff { grid-template-columns: 1.3fr 1fr; padding: 40px; }
+}
+
+@media (min-width: 1080px) {
+  .sv-split { grid-template-columns: 1.1fr .9fr; gap: 60px; }
+  .sv-split-faq { grid-template-columns: .8fr 1.2fr; gap: 60px; }
+  .sv-split.sv-what { grid-template-columns: 1.2fr .8fr; }
+  .sv-grid.g3 { grid-template-columns: repeat(3, 1fr); }
+  .sv-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+  .sv-card { min-height: 280px; }
+}

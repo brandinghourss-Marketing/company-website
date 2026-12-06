@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local screenshot checks (scripts/shoot.mjs)
+/.checks/
+
+# private preview copy (scripts/preview-export.mjs)
+/.preview/

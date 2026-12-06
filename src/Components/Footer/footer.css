@@ -1,0 +1,58 @@
+/* Site footer (redesign). Ported from branding-hours-redesign/src/site.css "footer" + "hands".
+   Self-contained: works under legacy white pages too (own background, colour and fonts). */
+.site-foot {
+  position: relative; padding-top: 56px; overflow: hidden; isolation: isolate;
+  color: var(--txt); font: 400 16px/1.6 var(--fb); -webkit-font-smoothing: antialiased;
+  border-top: 1px solid rgba(190,210,255,.08);
+  background:
+    radial-gradient(60% 50% at 90% 10%, rgba(79,124,255,.18), transparent 70%),
+    linear-gradient(180deg, #021430 0%, #010A1C 100%);
+}
+.site-foot a { color: inherit; text-decoration: none; }
+.site-foot p { margin: 0 0 1em; }
+.site-foot h2 { font-family: var(--fh); font-weight: 300; margin: 0 0 .5em; }
+.fcta { display: grid; gap: 10px; align-items: center; }
+.fcontact { margin: 0 !important; font: 400 16px var(--fh); color: var(--txt); overflow-wrap: anywhere; }
+.fcontact a:hover { color: var(--cyan); }
+
+/* the reaching hand (screen-blended photo, masked to a soft disc) */
+.site-foot .hand { position: relative; pointer-events: none; }
+.site-foot .hand::before { content: ""; position: absolute; inset: 10% 15%; background: radial-gradient(closest-side, rgba(0,170,255,.28), transparent); filter: blur(30px); }
+.site-foot .hand img { position: relative; display: block; width: 100%; height: auto; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side at 50% 50%, #000 58%, transparent 100%); }
+.hand-foot { max-width: 420px; width: 90%; margin: -10px auto 0; }
+
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; margin-top: 40px; padding-top: 40px; border-top: 1px solid rgba(190,210,255,.1); }
+.fbrand { grid-column: 1 / -1; }
+.fbrand .logo img { height: 40px; width: auto; display: block; }
+.fbrand p { color: var(--sec); margin: 12px 0 16px; }
+.fcol { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.fcol .mono { margin-bottom: 6px; }
+.fcol a, .fcol .addr { font-size: 14px; color: var(--sec); margin: 0; font-style: normal; overflow-wrap: break-word; }
+.fcol a:hover { color: var(--txt); }
+.fcol-find { grid-column: 1 / -1; }
+.socials { display: flex; gap: 10px; flex-wrap: wrap; }
+.socials a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--rim); background: rgba(255,255,255,.04); color: var(--sec); transition: color .2s, border-color .2s; }
+.socials a:hover { color: var(--cyan); border-color: var(--cyan); }
+.socials .ic { width: 19px; height: 19px; }
+.fbottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(190,210,255,.1); font-size: 13px; color: var(--mut); }
+.fbottom p { margin: 0; }
+
+/* giant cut-off wordmark */
+.wordmark {
+  font: 300 15vw/0.78 var(--fh); letter-spacing: -.04em; white-space: nowrap; margin-top: 24px; padding-left: 2vw;
+  height: .62em; overflow: hidden; color: transparent; user-select: none;
+  background: linear-gradient(180deg, rgba(170,200,255,.38), rgba(170,200,255,.03) 85%); -webkit-background-clip: text; background-clip: text;
+}
+
+@media (min-width: 700px) {
+  .fgrid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1080px) {
+  .fcta { grid-template-columns: 1.1fr .9fr; }
+  .hand-foot { margin: -60px 0 -40px; }
+  .fgrid { grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr 1fr; }
+  .fbrand, .fcol-find { grid-column: auto; }
+  .wordmark { font-size: 11.6vw; }
+}
+@media (min-width: 1440px) { .wordmark { font-size: 168px; } }
