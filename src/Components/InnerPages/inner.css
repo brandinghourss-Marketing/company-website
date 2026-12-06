@@ -131,3 +131,7 @@
   .ip-toc summary::-webkit-details-marker { display: none; }
   .ip-side { display: block; position: sticky; top: calc(var(--head-h) + 16px); align-self: start; }
 }
+
+/* Region heroes: the small H1 sits above the step kicker; give it room. */
+.fs-head .ip-hero-h1{margin-bottom:30px}
+@media (max-width:760px){html.flick .fs-head .ip-hero-h1{margin-bottom:16px}}

@@ -38,10 +38,9 @@ const REGIONS = [
   ["Australia", "/au/"],
 ];
 
-const FB_PATH = '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5H15l.5-3.5h-3V6.8c0-.5.4-.8.8-.8H15z"/>';
 const SOCIAL = [
   ["Instagram", "https://www.instagram.com/brandinghours_com/", "ig"],
-  ["Facebook", "https://www.facebook.com/profile.php?id=61576789070336", null],
+  ["Facebook", "https://www.facebook.com/profile.php?id=61576789070336", "fb"],
   ["YouTube", "https://www.youtube.com/@Brandinghourhours", "yt"],
   ["LinkedIn", "https://www.linkedin.com/company/107387708/", "li"],
   ["WhatsApp", WA, "wa"],
@@ -80,11 +79,7 @@ export default function Footer() {
           <div className="socials">
             {SOCIAL.map(([n, u, i]) => (
               <a key={n} href={u} target="_blank" rel="noopener noreferrer" aria-label={n}>
-                {i ? (
-                  <BhIcon name={i} />
-                ) : (
-                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: FB_PATH }} />
-                )}
+                <BhIcon name={i} />
               </a>
             ))}
           </div>

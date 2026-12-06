@@ -5,7 +5,6 @@ import FlickStage from "@/Components/Flick/FlickStage";
 import { ServiceScene, SCENES } from "@/Components/Scenes";
 import BhIcon, { SERVICE_META } from "@/Components/Icons/BhIcon";
 import { Accent, Eyebrow, ServiceForm, WaButton } from "./parts";
-import ServicesReveal from "./ServicesReveal";
 import { SERVICES, SVC_FLICK, SVC_IMG, bySlug, nn, sentences } from "./services-data";
 import "./services.css";
 
@@ -224,7 +223,6 @@ export default function ServiceDetail({ service }) {
           </div>
         </section>
       </main>
-      <ServicesReveal />
     </div>
   );
 }

@@ -3,6 +3,11 @@ import FlickStage from "@/Components/Flick/FlickStage";
 import PageShell from "@/Components/InnerPages/PageShell";
 import BhIcon from "@/Components/Icons/BhIcon";
 
+export const metadata = {
+  title: "Thank You | Branding Hours",
+  robots: { index: false, follow: true },
+};
+
 // mail_handler.php redirects here after a successful form POST.
 const THANKS = "Your message has been sent successfully. We'll get back to you within 24 hours.";
 const MEANWHILE = "In the meantime, feel free to explore our services or check out our latest work.";

@@ -4,7 +4,6 @@ import Link from "next/link";
 import FlickStage from "@/Components/Flick/FlickStage";
 import BhIcon, { SERVICE_META } from "@/Components/Icons/BhIcon";
 import { Eyebrow, ServiceForm, WaButton } from "./parts";
-import ServicesReveal from "./ServicesReveal";
 import { SERVICES, TOTAL, nn } from "./services-data";
 import landing from "../../../public/data/landing.json";
 import "./services.css";
@@ -117,7 +116,6 @@ export default function ServicesHub() {
           </div>
         </section>
       </main>
-      <ServicesReveal />
     </div>
   );
 }

@@ -20,7 +20,7 @@ export const CONTACT_TEXT = {
 
 export const SOCIAL_LINKS = [
   { name: "Instagram", href: "https://www.instagram.com/brandinghours_com/", icon: "ig" },
-  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61576789070336", icon: null },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61576789070336", icon: "fb" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/107387708/", icon: "li" },
   { name: "YouTube", href: "https://www.youtube.com/@Brandinghourhours", icon: "yt" },
 ];

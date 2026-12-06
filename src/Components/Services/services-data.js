@@ -24,7 +24,7 @@ export const SVC_FLICK = {
 
 export const sentences = (t = "") => t.split(/(?<=\.)\s+(?=[A-Z])/);
 
-// The service images in public/assets/services are lower-case (landing.json says "Seo.png", which breaks on a
+// The service images in public/assets/services are lower-case (an older landing.json said "Seo.png", which breaks on a
 // case-sensitive host), so the pages use this map.
 export const SVC_IMG = {
   seo: "/assets/services/seo.png",
