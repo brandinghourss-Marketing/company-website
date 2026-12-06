@@ -386,11 +386,13 @@ html.lenis body {
 }
 
 /* ---------- shared page sections (ported from the prototype's site.css; scoped to .bh-page so legacy
-   Tailwind pages that use names like .grid / .card / .badge are untouched) ---------- */
-@layer components {
+   Tailwind pages that use names like .grid / .card / .badge are untouched). Not in @layer on purpose: the
+   unlayered .bh-page p / h2 base rules above would otherwise beat these (margins on p.h-lg, .mono ...). ---------- */
   .bh-page {
     .lead.wide { max-width: none; font-size: clamp(17px, 1.8vw, 22px); margin-bottom: 40px; }
     .link-more { color: var(--cyan); }
+    .fineprint { margin-top: 18px; }
+    .eyebrow { margin-bottom: 18px; }
     .more { display: inline-block; margin-top: auto; padding-top: 14px; color: var(--txt); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
     .chips.center { justify-content: center; margin-top: 40px; }
@@ -425,7 +427,7 @@ html.lenis body {
     .rhead .glow .giant { background: linear-gradient(180deg, #BFF4FF, #00D4FF); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 24px rgba(0,212,255,.45)); }
     .rhead .mono { margin-top: 8px; }
     .rgrid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .rgroup > .mono { display: flex; justify-content: space-between; gap: 12px; color: var(--cyan); margin-bottom: 16px; }
+    .rgroup > .mono { display: flex; justify-content: space-between; gap: 12px; color: var(--cyan); margin-bottom: 16px; font-size: 11px; }
     .rgroup > .mono span { color: var(--mut); }
     .rgroup dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin: 0; }
     .stat { min-width: 0; }
@@ -442,7 +444,7 @@ html.lenis body {
     .letter { width: 120px; height: 120px; border-radius: 30px; display: grid; place-items: center; font: 300 64px/1 var(--fh); color: #DFF4FF; background: linear-gradient(160deg, rgba(120,170,255,.35), rgba(10,30,80,.5)); border: 1px solid rgba(190,210,255,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 50px rgba(0,212,255,.35); }
     .badge { position: absolute; top: 12px; right: 12px; font: 500 11px/1 var(--fm); letter-spacing: .14em; padding: 7px 10px; border-radius: 99px; background: var(--grad); color: #021430; }
     .work-meta { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-    .work-meta .mono { color: var(--cyan); margin-bottom: 6px; }
+    .work-meta .mono { color: var(--cyan); margin-bottom: 6px; font-size: 11px; }
     .work-meta h3 { font-size: 20px; font-weight: 300; margin-bottom: 6px; }
     .work-meta .note { font-size: 13px; color: var(--mut); margin-top: -6px; }
     .work-grid { margin-top: 32px; }
@@ -526,7 +528,6 @@ html.lenis body {
       .rhead { gap: 28px; }
     }
   }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal { opacity: 1; transform: none; transition: none; }
