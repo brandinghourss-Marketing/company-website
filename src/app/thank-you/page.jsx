@@ -10,7 +10,7 @@ const MEANWHILE = "In the meantime, feel free to explore our services or check o
 const steps = [
   { tag: "h1", kicker: "Message sent", title: "Thank You!", aw: "You", sub: THANKS, icon: "mail" },
   { kicker: "Our services", title: "View Services", aw: "Services", sub: MEANWHILE, icon: "spark", link: { href: "/services/", label: "View Services" } },
-  { kicker: "Home", title: "Back to Home", aw: "Home", sub: MEANWHILE, icon: "arrow", link: { href: "/", label: "Back to Home" } },
+  { kicker: "Home", title: "Back to Home", aw: "Home", icon: "arrow", link: { href: "/", label: "Back to Home" } },
 ];
 const tiles = steps.map((s, i) => ({ icon: s.icon, for: [i] }));
 

@@ -41,7 +41,7 @@ export default function CaseStudiesPage() {
     ...(studies.length
       ? studies.slice(0, 2).map((s) => ({ kicker: s.industry, title: s.client, sub: s.summary, icon: "book", link: { href: `/case-studies/${s.slug}/`, label: "Read case study" } }))
       : [{ kicker: data.hero.label, title: SOON_TITLE, sub: SOON_TEXT, icon: "clock", link: { href: "/portfolio/", label: "View Our Portfolio" } }]),
-    { kicker: "Start Your Project", title: "Want results like these?", sub: SOON_TEXT, icon: "arrow", link: { href: "/contact/", label: "Contact Us" } },
+    { kicker: "Start Your Project", title: "Want results like these?", icon: "arrow", link: { href: "/contact/", label: "Contact Us" } },
   ];
   const tiles = steps.map((s, i) => ({ icon: s.icon, for: [i] }));
 

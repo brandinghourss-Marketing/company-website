@@ -55,6 +55,7 @@
 /* ---------- blog cards ---------- */
 .ip-post h2, .ip-post h3 { font-family: var(--fh); font-weight: 300; font-size: 19px; line-height: 1.25; letter-spacing: -.02em; margin: 8px 0 10px; }
 .ip-post .mono { color: var(--cyan); }
+.bh-page .ip-post p.mono { font-size: 11px; line-height: 1.5; margin-bottom: 0; }
 .bh-page .ip-post .ip-meta { color: var(--mut); margin-top: auto; padding-top: 6px; }
 .ip-post-vis { position: relative; height: 150px; border-radius: 16px; margin: -8px -8px 18px; padding: 16px; display: flex; align-items: flex-end; justify-content: space-between;
   background: radial-gradient(circle at 70% 40%, rgba(0,212,255,.25), transparent 60%), rgba(1,10,28,.45); border: 1px solid var(--rim); }
@@ -79,6 +80,7 @@
 .ip-prose ol > li { counter-increment: ip-ol; padding-left: 30px; }
 .ip-prose ol > li::before { content: counter(ip-ol, decimal-leading-zero); position: absolute; left: 0; top: .2em; font: 400 12px/1.75 var(--fm); color: var(--cyan); }
 .ip-prose .ip-faq { margin-top: 12px; }
+.ip-prose .ip-byline { font-size: 11px; line-height: 1.6; }
 .ip-byline { display: flex; flex-wrap: wrap; gap: 6px 10px; color: var(--mut); margin: 0 0 22px; }
 .ip-side { display: none; }
 .ip-side h3 { font-size: 20px; }
