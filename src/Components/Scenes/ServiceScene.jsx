@@ -12,10 +12,9 @@
  * Every number or label inside a scene is decorative mock UI, never a Branding Hours result.
  */
 import { useMemo } from "react";
-import { sceneParts, SCENES, SCENE_KEYS } from "./scenes-data";
+import { sceneParts } from "./scenes-data";
 import "./scenes.css";
 
-export { SCENES, SCENE_KEYS };
 
 export default function ServiceScene({ name, step = 0, uid = "", className = "" }) {
   const parts = useMemo(() => sceneParts(name, uid), [name, uid]);
