@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import landing from "../../../../public/data/landing.json";
-import ServiceDetailClient from "@/Components/Services/ServiceDetailClient";
+import ServiceDetail from "@/Components/Services/ServiceDetail";
 
 const services = landing.services.items;
 
@@ -146,7 +146,7 @@ export default async function ServiceDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <ServiceDetailClient service={service} />
+      <ServiceDetail service={service} />
     </>
   );
 }

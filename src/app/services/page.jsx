@@ -1,6 +1,4 @@
-import Services from "@/Components/Landing/Services";
-import ServicesHero from "@/Components/Services/ServicesHero";
-import React from "react";
+import ServicesHub from "@/Components/Services/ServicesHub";
 
 export const metadata = {
   title: "Our Services | SEO, Paid Media, Web Development & Branding | Branding Hours",
@@ -18,12 +16,7 @@ export const metadata = {
 };
 
 const page = () => {
-  return (
-    <main className="page-container">
-      <ServicesHero />
-      <Services variant="standalone" />
-    </main>
-  );
+  return <ServicesHub />;
 };
 
 export default page;
