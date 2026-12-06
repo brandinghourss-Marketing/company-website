@@ -1,6 +1,15 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import blog from "../../../../public/data/blog.json";
+import FlickStage from "@/Components/Flick/FlickStage";
+import PageShell from "@/Components/InnerPages/PageShell";
+import JsonLd from "@/Components/InnerPages/JsonLd";
+import FaqList from "@/Components/InnerPages/FaqList";
+import BhIcon from "@/Components/Icons/BhIcon";
+import ArticleToc from "@/Components/Blog/ArticleToc";
+import { WA } from "@/Components/Header/nav-data";
+import { nn } from "@/Components/InnerPages/helpers";
+import { formatDate, headingIds, CAT_ICON } from "@/Components/Blog/blog-utils";
 
 const posts = blog.posts;
 
@@ -27,31 +36,22 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
-
-function PostBody({ blocks }) {
+// The article body stays plain and readable: headings get ids for the table of contents.
+function PostBody({ blocks, ids }) {
   return (
     <>
       {blocks.map((block, i) => {
         if (block.type === "h2") {
           return (
-            <h2 key={i} className="text-2xl md:text-3xl font-semibold font-display text-neutral-900 mt-12 mb-4 leading-snug">
+            <h2 key={i} id={ids[i]}>
               {block.text}
             </h2>
           );
         }
-        if (block.type === "p") {
-          return (
-            <p key={i} className="text-neutral-700 leading-relaxed text-lg mb-5">
-              {block.text}
-            </p>
-          );
-        }
+        if (block.type === "p") return <p key={i}>{block.text}</p>;
         if (block.type === "ul") {
           return (
-            <ul key={i} className="list-disc pl-6 mb-6 space-y-2 text-neutral-700 text-lg leading-relaxed">
+            <ul key={i}>
               {block.items.map((item, j) => (
                 <li key={j}>{item}</li>
               ))}
@@ -60,7 +60,7 @@ function PostBody({ blocks }) {
         }
         if (block.type === "ol") {
           return (
-            <ol key={i} className="list-decimal pl-6 mb-6 space-y-2 text-neutral-700 text-lg leading-relaxed">
+            <ol key={i}>
               {block.items.map((item, j) => (
                 <li key={j}>{item}</li>
               ))}
@@ -117,75 +117,107 @@ export default async function BlogPostPage({ params }) {
       }
     : null;
 
+  const ids = headingIds(post.body);
+  const toc = post.body.map((b, i) => (b.type === "h2" ? { id: ids[i], text: b.text } : null)).filter(Boolean);
+  if (post.faqs?.length) toc.push({ id: "faq", text: "Frequently Asked Questions" });
+  const byline = `By ${post.author} · ${formatDate(post.date)} · ${post.readTime}`;
+
+  // 3-step hero (prototype article pages): the H1, then the article's first two sections
+  const firstText = (i) => {
+    const next = post.body.slice(i + 1).find((b) => b.type === "p" || b.type === "ul" || b.type === "ol");
+    return next ? next.text || next.items[0] : "";
+  };
+  const sections = post.body.map((b, i) => [b, i]).filter(([b]) => b.type === "h2").slice(0, 2);
+  const steps = [
+    { tag: "h1", kicker: post.category, title: post.title, aw: "Guide", sub: post.excerpt, info: { text: byline }, icon: CAT_ICON[post.category] || "book" },
+    ...sections.map(([b, i], j) => ({
+      kicker: `Section ${nn(j)}`,
+      title: b.text,
+      sub: firstText(i),
+      icon: ["book", "spark"][j],
+      link: { href: `#${ids[i]}`, label: "Read section" },
+    })),
+  ];
+  const tiles = steps.map((s, i) => ({ icon: s.icon, for: [i] }));
+  const others = posts.filter((p) => p.slug !== slug);
+
   return (
-    <main className="pt-28 md:pt-32 pb-20 md:pb-28 px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {faqSchema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      )}
+    <PageShell>
+      <JsonLd data={[articleSchema, breadcrumbSchema, faqSchema]} />
+      <FlickStage
+        label={post.title}
+        kind="count"
+        hero
+        tiles={tiles}
+        steps={steps}
+        head={
+          <nav className="crumbs mono" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> / <Link href="/blog/">Blog</Link> / {post.category} · {post.readTime}
+          </nav>
+        }
+      />
 
-      <article className="max-w-3xl mx-auto">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-neutral-400 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-neutral-600">Home</Link>
-          <span>/</span>
-          <Link href="/blog" className="hover:text-neutral-600">Blog</Link>
-        </nav>
-
-        <header className="mb-8">
-          <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-accent-electric/10 text-accent-electric mb-4">
-            {post.category}
-          </span>
-          <h1 className="text-display-lg text-neutral-900 mb-4 leading-tight">{post.title}</h1>
-          <div className="flex items-center gap-3 text-sm text-neutral-400">
-            <span>By {post.author}</span>
-            <span>&middot;</span>
-            <span>{formatDate(post.date)}</span>
-            <span>&middot;</span>
-            <span>{post.readTime}</span>
-          </div>
-        </header>
-
-        <p className="text-xl text-neutral-700 leading-relaxed mb-8 font-medium border-l-4 pl-5" style={{ borderColor: "var(--accent-electric, #4F7CFF)" }}>
-          {post.intro}
-        </p>
-
-        <div>
-          <PostBody blocks={post.body} />
-        </div>
-
-        {/* FAQs */}
-        {post.faqs?.length > 0 && (
-          <section className="mt-14 pt-10 border-t border-neutral-200">
-            <h2 className="text-2xl md:text-3xl font-semibold font-display text-neutral-900 mb-6">
-              Frequently Asked Questions
-            </h2>
-            <div className="flex flex-col gap-5">
-              {post.faqs.map((f, i) => (
-                <div key={i}>
-                  <h3 className="font-semibold text-neutral-900 text-lg mb-1">{f.question}</h3>
-                  <p className="text-neutral-600 leading-relaxed">{f.answer}</p>
-                </div>
-              ))}
+      <section className="sec ip-art">
+        <div className="wrap ip-art-grid">
+          <ArticleToc items={toc} />
+          <article className="ip-prose">
+            <p className="mono ip-byline">{byline}</p>
+            <p className="ip-intro">{post.intro}</p>
+            <PostBody blocks={post.body} ids={ids} />
+            {post.faqs?.length > 0 && (
+              <>
+                <h2 id="faq">Frequently Asked Questions</h2>
+                <FaqList items={post.faqs} />
+              </>
+            )}
+          </article>
+          <aside className="ip-side" aria-label="Free consultation">
+            <div className="glass card is-active">
+              <p className="eyebrow">Free consultation</p>
+              <h3>Ready to grow your brand?</h3>
+              <p>Let&apos;s turn these strategies into real results for your business.</p>
+              <Link className="btn btn-primary" href="/contact/">
+                Book a Free Consultation <BhIcon name="arrow" />
+              </Link>
             </div>
-          </section>
-        )}
-
-        {/* CTA */}
-        <div className="mt-16 bg-neutral-50 border border-neutral-200 rounded-2xl px-6 py-10 text-center flex flex-col items-center gap-4">
-          <h2 className="text-2xl font-semibold font-display text-neutral-900">Ready to grow your brand?</h2>
-          <p className="text-neutral-600 max-w-md">
-            Let&apos;s turn these strategies into real results for your business.
-          </p>
-          <Link href="/contact" className="btn-gradient-filled text-base group mt-2">
-            Book a Free Consultation
-            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path d="M7 17L17 7M17 7H7M17 7v10" />
-            </svg>
-          </Link>
+          </aside>
         </div>
-      </article>
-    </main>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="glass ip-band reveal">
+            <p className="eyebrow">Ready to grow your brand?</p>
+            <h2 className="h-lg">Let&apos;s turn these strategies into real results for your business.</h2>
+            <div className="row-btns">
+              <Link className="btn btn-primary" href="/contact/">
+                Book a Free Consultation <BhIcon name="arrow" />
+              </Link>
+              <a className="btn btn-ghost" href={WA} target="_blank" rel="noopener noreferrer">
+                <BhIcon name="wa" /> WhatsApp Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <p className="eyebrow">Keep reading</p>
+          <div className="ip-grid g2">
+            {others.map((o) => (
+              <Link key={o.slug} className="glass card ip-post reveal" href={`/blog/${o.slug}/`}>
+                <p className="mono">{o.category}</p>
+                <h3>{o.title}</h3>
+                <p className="mono ip-meta">
+                  {formatDate(o.date)} · {o.readTime}
+                </p>
+                <span className="ip-more mono">Read article →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </PageShell>
   );
 }

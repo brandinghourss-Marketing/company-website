@@ -1,5 +1,11 @@
 import Link from "next/link";
 import blog from "../../../public/data/blog.json";
+import FlickStage from "@/Components/Flick/FlickStage";
+import PageShell from "@/Components/InnerPages/PageShell";
+import JsonLd from "@/Components/InnerPages/JsonLd";
+import BhIcon from "@/Components/Icons/BhIcon";
+import { nn } from "@/Components/InnerPages/helpers";
+import { formatDate, CAT_ICON } from "@/Components/Blog/blog-utils";
 
 export const metadata = {
   title: "Blog | SEO, Paid Media & Digital Marketing Insights | Branding Hours",
@@ -25,56 +31,61 @@ const breadcrumbSchema = {
   ],
 };
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
-
 export default function BlogIndexPage() {
   const posts = [...blog.posts].sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  return (
-    <main className="pt-28 md:pt-32 pb-20 md:pb-28 px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-14 md:mb-20">
-          <p className="section-label mb-4">{blog.hero.label}</p>
-          <h1 className="text-display-lg text-neutral-900 mb-5">{blog.hero.title}</h1>
-          <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-            {blog.hero.description}
-          </p>
-        </div>
+  // hero (prototype blog.html): the H1, then one step per post; the hand holds a glass card per step
+  const steps = [
+    { tag: "h1", kicker: blog.hero.label, title: blog.hero.title, aw: "Growth", sub: blog.hero.description, visual: { type: "card", letter: "BH" } },
+    ...posts.map((p, i) => ({
+      kicker: p.category,
+      title: p.title,
+      sub: p.excerpt,
+      info: { text: `${formatDate(p.date)} · ${p.readTime}` },
+      link: { href: `/blog/${p.slug}/`, label: "Read article" },
+      visual: { type: "card", letter: nn(i) },
+    })),
+  ];
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group flex flex-col rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm hover:shadow-lg hover:border-neutral-300 transition-all"
-            >
-              <div className="h-44 overflow-hidden bg-neutral-100 flex items-center justify-center">
-                <img src={post.image} alt={post.title} className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div className="flex flex-col flex-1 p-6">
-                <span className="inline-block w-fit px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-accent-electric/10 text-accent-electric mb-3">
-                  {post.category}
-                </span>
-                <h2 className="text-lg font-semibold text-neutral-900 font-display mb-2 leading-snug group-hover:text-accent-electric transition-colors">
-                  {post.title}
-                </h2>
-                <p className="text-neutral-500 text-sm leading-relaxed mb-4 flex-1">{post.excerpt}</p>
-                <div className="flex items-center gap-3 text-xs text-neutral-400 mt-auto">
-                  <span>{formatDate(post.date)}</span>
-                  <span>&middot;</span>
-                  <span>{post.readTime}</span>
+  return (
+    <PageShell>
+      <JsonLd data={breadcrumbSchema} />
+      <FlickStage label={blog.hero.title} kind="card" hero steps={steps} />
+
+      <section className="sec">
+        <div className="wrap">
+          <p className="eyebrow">{blog.hero.label}</p>
+          <div className="ip-grid g3">
+            {posts.map((post, i) => (
+              <Link key={post.slug} href={`/blog/${post.slug}/`} className={`glass card ip-post reveal${i === 0 ? " is-active" : ""}`}>
+                <div className="ip-post-vis">
+                  <span className="giant-num" aria-hidden="true">
+                    {nn(i)}
+                  </span>
+                  <span className="tile">
+                    <BhIcon name={CAT_ICON[post.category] || "spark"} />
+                  </span>
                 </div>
-              </div>
+                <p className="mono">{post.category}</p>
+                <h2>{post.title}</h2>
+                <p>{post.excerpt}</p>
+                <p className="mono ip-meta">
+                  {formatDate(post.date)} · {post.readTime}
+                </p>
+                <span className="ip-more mono">Read article →</span>
+              </Link>
+            ))}
+          </div>
+          <div className="chips ip-center">
+            <Link className="chip" href="/faq/">
+              FAQ →
             </Link>
-          ))}
+            <Link className="chip" href="/glossary/">
+              Digital Marketing Glossary →
+            </Link>
+          </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </PageShell>
   );
 }
