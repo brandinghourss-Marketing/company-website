@@ -4,6 +4,8 @@ name: Deploy to Hostinger
 #   push to main -> this workflow builds the static site (./out + mail_handler.php)
 #   -> commits it to the `live` branch -> Hostinger's Git auto-deployment for brandinghours.com
 #   pulls `live` into domains/brandinghours.com/public_html.
+# Hostinger's auto-deploy must stay on the `live` branch: `main` holds source code, not the built site,
+# and deploying it takes the site down (403).
 # The old FTP upload was removed: its account pointed at a folder the domain does not serve,
 # and it wiped that folder on every run.
 
@@ -45,6 +47,8 @@ jobs:
       - name: Add mail handler and server rules
         run: |
           cp mail_handler.php out/mail_handler.php
+          # which commit is live: https://brandinghours.com/build.txt
+          echo "$GITHUB_SHA" > out/build.txt
           # Hostinger keeps the deployed branch as a Git checkout: never serve its .git folder.
           printf '%s\n' '# Block access to the Git checkout Hostinger deploys from' 'RedirectMatch 404 /\.git' > out/.htaccess
 
