@@ -2,6 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import data from "../../../../public/data/caseStudies.json";
 import landing from "../../../../public/data/landing.json";
+import FlickStage from "@/Components/Flick/FlickStage";
+import PageShell from "@/Components/InnerPages/PageShell";
+import JsonLd from "@/Components/InnerPages/JsonLd";
+import BhIcon from "@/Components/Icons/BhIcon";
 
 const studies = data.studies;
 const serviceItems = landing.services.items;
@@ -48,89 +52,85 @@ export default async function CaseStudyPage({ params }) {
     ],
   };
 
+  // 3-step hero: the client (H1), the challenge, the approach; the hand holds a card with the client's initial
+  const letter = { type: "card", letter: s.client.charAt(0) };
+  const steps = [
+    { tag: "h1", kicker: s.industry, title: s.client, sub: s.summary, info: { label: "Services", items: s.services.map(serviceTitle) }, visual: letter },
+    { kicker: "01", title: "The Challenge", sub: s.challenge, link: { href: "#challenge", label: "The Challenge" }, visual: letter },
+    { kicker: "02", title: "Our Approach", sub: s.approach[0], link: { href: "#approach", label: "Our Approach" }, visual: letter },
+  ];
+
   return (
-    <main className="pt-28 md:pt-32 pb-20 md:pb-28 px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    <PageShell>
+      <JsonLd data={breadcrumbSchema} />
+      <FlickStage
+        label={s.client}
+        kind="card"
+        hero
+        steps={steps}
+        head={
+          <nav className="crumbs mono" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> / <Link href="/case-studies/">Case Studies</Link>
+          </nav>
+        }
       />
-      <article className="max-w-3xl mx-auto">
-        <nav className="text-sm text-neutral-400 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-neutral-600">Home</Link>
-          <span>/</span>
-          <Link href="/case-studies" className="hover:text-neutral-600">Case Studies</Link>
-        </nav>
 
-        {!s.published && (
-          <div className="mb-8 rounded-xl border border-amber-300 bg-amber-50 px-5 py-4 text-amber-900 text-sm">
-            <strong>Draft / template.</strong> This case study contains placeholder metrics (XX).
-            Replace them with verified numbers and set <code>published: true</code> before sharing.
-          </div>
-        )}
+      <section className="sec ip-art">
+        <div className="wrap narrow">
+          <article className="ip-prose">
+            {!s.published && (
+              <div className="ip-draft" role="note">
+                <strong>Draft / template.</strong> This case study contains placeholder metrics (XX). Replace them with verified
+                numbers and set <code>published: true</code> before sharing.
+              </div>
+            )}
 
-        <header className="mb-10">
-          <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-accent-electric/10 text-accent-electric mb-4">
-            {s.industry}
-          </span>
-          <h1 className="text-display-lg text-neutral-900 mb-4 leading-tight">{s.client}</h1>
-          <p className="text-xl text-neutral-600 leading-relaxed">{s.summary}</p>
-          <div className="flex flex-wrap gap-2 mt-6">
-            {s.services.map((sv) => (
-              <Link key={sv} href={`/services/${sv}`} className="px-3 py-1.5 rounded-full border border-neutral-200 text-sm text-neutral-700 hover:border-neutral-400 transition-colors">
-                {serviceTitle(sv)}
-              </Link>
-            ))}
-          </div>
-        </header>
-
-        {/* Results */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
-          {s.results.map((r, i) => (
-            <div key={i} className="rounded-2xl border border-neutral-200 bg-white p-6 text-center shadow-sm">
-              <div className="text-3xl md:text-4xl font-bold font-display gradient-text mb-1">{r.metric}</div>
-              <div className="text-sm text-neutral-500 leading-snug">{r.label}</div>
+            <div className="chips" style={{ margin: "0 0 32px" }}>
+              {s.services.map((sv) => (
+                <Link key={sv} href={`/services/${sv}/`} className="chip">
+                  {serviceTitle(sv)}
+                </Link>
+              ))}
             </div>
-          ))}
-        </section>
 
-        {/* Challenge */}
-        <section className="mb-10">
-          <h2 className="text-2xl md:text-3xl font-semibold font-display text-neutral-900 mb-3">The Challenge</h2>
-          <p className="text-neutral-700 leading-relaxed text-lg">{s.challenge}</p>
-        </section>
+            {/* Results */}
+            <section className="ip-metrics" aria-label="Results">
+              {s.results.map((r, i) => (
+                <div key={i} className="glass card ip-metric">
+                  <b>{r.metric}</b>
+                  <span>{r.label}</span>
+                </div>
+              ))}
+            </section>
 
-        {/* Approach */}
-        <section className="mb-10">
-          <h2 className="text-2xl md:text-3xl font-semibold font-display text-neutral-900 mb-4">Our Approach</h2>
-          <ul className="space-y-3">
-            {s.approach.map((a, i) => (
-              <li key={i} className="flex items-start gap-3 text-neutral-700 leading-relaxed text-lg">
-                <span className="mt-2 flex-shrink-0 w-2 h-2 rounded-full" style={{ background: "var(--gradient-accent)" }} />
-                {a}
-              </li>
-            ))}
-          </ul>
-        </section>
+            <h2 id="challenge">The Challenge</h2>
+            <p>{s.challenge}</p>
 
-        {/* Quote */}
-        {s.quote?.text && (
-          <blockquote className="my-12 border-l-4 pl-6 py-2" style={{ borderColor: "var(--accent-electric, #4F7CFF)" }}>
-            <p className="text-xl text-neutral-800 italic leading-relaxed mb-2">&ldquo;{s.quote.text}&rdquo;</p>
-            <cite className="text-sm text-neutral-500 not-italic">— {s.quote.author}</cite>
-          </blockquote>
-        )}
+            <h2 id="approach">Our Approach</h2>
+            <ul>
+              {s.approach.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
 
-        {/* CTA */}
-        <div className="mt-14 bg-neutral-50 border border-neutral-200 rounded-2xl px-6 py-10 text-center flex flex-col items-center gap-4">
-          <h2 className="text-2xl font-semibold font-display text-neutral-900">Want results like these?</h2>
-          <Link href="/contact" className="btn-gradient-filled text-base group mt-2">
-            Start Your Project
-            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path d="M7 17L17 7M17 7H7M17 7v10" />
-            </svg>
-          </Link>
+            {s.quote?.text && (
+              <blockquote className="ip-quote">
+                <p>&ldquo;{s.quote.text}&rdquo;</p>
+                <cite>— {s.quote.author}</cite>
+              </blockquote>
+            )}
+          </article>
+
+          <div className="glass ip-band reveal">
+            <h2 className="h-lg">Want results like these?</h2>
+            <div className="row-btns">
+              <Link href="/contact/" className="btn btn-primary">
+                Start Your Project <BhIcon name="arrow" />
+              </Link>
+            </div>
+          </div>
         </div>
-      </article>
-    </main>
+      </section>
+    </PageShell>
   );
 }
