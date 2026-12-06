@@ -132,7 +132,12 @@ const localBusinessSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      // font variables on <html> so the :root tokens (--fh, --fb, --fm, --fa) can resolve them
+      className={`${geistSans.variable} ${geistMono.variable} ${unbounded.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: htmlFlags }} />
         <script
@@ -157,7 +162,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${unbounded.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} antialiased`}
+        className="antialiased"
       >
         {/* Google Tag Manager (noscript) */}
         <noscript>

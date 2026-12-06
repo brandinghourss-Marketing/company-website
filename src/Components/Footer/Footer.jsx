@@ -1,231 +1,133 @@
-"use client";
+// Site footer (redesign): CTA band with the reaching hand, link columns, and the giant cut-off
+// "BRANDING HOURS" wordmark. Styles: footer.css. Ported from the prototype's footer().
 import Link from "next/link";
-import React from "react";
+import BhIcon from "@/Components/Icons/BhIcon";
+import { SERVICES, WA } from "@/Components/Header/nav-data";
+import "./footer.css";
 
-const navLinks = [
-  { name: "About us", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Portfolio", href: "/portfolio" },
-  { name: "Blog", href: "/blog" },
-  { name: "FAQ", href: "/faq" },
-  { name: "Glossary", href: "/glossary" },
-  { name: "Contact", href: "/contact" },
-];
+const EMAIL = "contact@brandinghours.com";
+const PHONE = "+91 98717 41353";
+const TEL = "tel:+919871741353";
+const ADDRESS = "Plot no 10, Ghyan Khand - 2, Shop - 3, Indirapuram, Ghaziabad, UP 201010, India";
 
-const regionLinks = [
-  { name: "United States", href: "/us" },
-  { name: "United Kingdom", href: "/uk" },
-  { name: "Canada", href: "/ca" },
-  { name: "Australia", href: "/au" },
-];
-
-const footerServiceLinks = [
-  { name: "SEO, AEO & GEO", href: "/services/seo" },
-  { name: "Social Media Marketing", href: "/services/social-media-marketing" },
-  { name: "Paid Media Marketing", href: "/services/paid-media" },
-  { name: "Website Development", href: "/services/web-dev" },
-  { name: "Branding, Design & Brand Strategy", href: "/services/branding" },
-  { name: "Hotstar Marketing", href: "/services/hotstar-marketing" },
-  { name: "Influencer Marketing", href: "/services/influencer-marketing" },
-];
-
-const socialLinks = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/brandinghours_com/",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" />
-        <circle cx="12" cy="12" r="5" />
-        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/profile.php?id=61576789070336",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
-      </svg>
-    ),
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/company/107387708/admin/dashboard/",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
-      </svg>
-    ),
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/@Brandinghourhours",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z" />
-        <path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z" fill="white" />
-      </svg>
-    ),
-  },
-];
-
-const Footer = () => {
-  return (
-    <footer
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #021430 0%, #010D1F 100%)" }}
-    >
-      {/* Top gradient line */}
-      <div className="h-[2px] w-full" style={{ background: "var(--gradient-accent)" }} />
-
-      {/* Main footer content */}
-      <div className="px-6 sm:px-8 md:px-12 lg:px-20 xl:px-24 pt-16 pb-8">
-        {/* Top section: 4-column grid */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 mb-16">
-          {/* Column 1: Brand + Nav */}
-          <div className="flex flex-col gap-8">
-            <Link href="/" className="w-fit">
-              <img src="/assets/common/logo6.png" alt="Branding Hours" className="h-14 object-contain" />
-            </Link>
-
-            <p className="text-sm text-white/40 leading-relaxed max-w-xs">
-              Transforming brands through creative strategy, bold design, and digital innovation.
-            </p>
-
-            <nav>
-              <ul className="flex flex-col gap-3">
-                {navLinks.map((link, i) => (
-                  <li key={i}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-white/50 hover:text-white transition-colors relative group inline-block"
-                    >
-                      {link.name}
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-[1px] bg-accent-electric transition-all duration-300 group-hover:w-full" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          {/* Column 2: Services */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xs font-semibold text-white/60 tracking-widest uppercase">Services</h4>
-            <nav>
-              <ul className="flex flex-col gap-3">
-                {footerServiceLinks.map((link, i) => (
-                  <li key={i}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-white/50 hover:text-white transition-colors relative group inline-block"
-                    >
-                      {link.name}
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-[1px] bg-accent-electric transition-all duration-300 group-hover:w-full" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          {/* Column 3: Address */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xs font-semibold text-white/60 tracking-widest uppercase">Find Us</h4>
-            <address className="not-italic text-sm text-white/40 leading-relaxed">
-              <p>Branding Hours</p>
-              <p>Plot no 10, Ghyan khand - 2, Shop - 3</p>
-              <p>Indirapuram, Ghaziabad</p>
-              <p>Uttar Pradesh 201010</p>
-              <p className="mt-1">India</p>
-            </address>
-          </div>
-
-          {/* Column 3: Contact + Social */}
-          <div className="flex flex-col gap-6">
-            <h4 className="text-xs font-semibold text-white/60 tracking-widest uppercase">Get In Touch</h4>
-
-            <div className="flex flex-col gap-3">
-              <a
-                href="tel:+919871741353"
-                className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors group"
-              >
-                <svg className="w-4 h-4 text-accent-electric" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                </svg>
-                +91 9871741353
-              </a>
-              <a
-                href="mailto:contact@brandinghours.com"
-                className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors group"
-              >
-                <svg className="w-4 h-4 text-accent-electric" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
-                contact@brandinghours.com
-              </a>
-            </div>
-
-            {/* Social icons */}
-            <div className="flex gap-3 mt-2">
-              {socialLinks.map((social, i) => (
-                <a
-                  key={i}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="footer-social-icon"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Regions we serve */}
-        <div className="max-w-7xl mx-auto mb-8">
-          <h4 className="text-xs font-semibold text-white/60 tracking-widest uppercase mb-4">Regions We Serve</h4>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {regionLinks.map((link, i) => (
-              <li key={i}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-white/50 hover:text-white transition-colors relative group inline-block"
-                >
-                  {link.name}
-                  <span className="absolute -bottom-0.5 left-0 w-0 h-[1px] bg-accent-electric transition-all duration-300 group-hover:w-full" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Divider */}
-        <div className="max-w-7xl mx-auto h-px bg-white/[0.06] mb-8" />
-
-        {/* Bottom bar */}
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30">
-            &copy; {new Date().getFullYear()}{" "}
-            <Link href="/" className="hover:text-white/50 transition-colors">
-              Branding Hours
-            </Link>
-            . All rights reserved.
-          </p>
-          <p className="text-xs text-white/20">
-            Strategy &middot; Design &middot; Growth
-          </p>
-        </div>
-      </div>
-
-      {/* Decorative subtle ring */}
-      <div className="absolute -bottom-32 -right-32 w-64 h-64 rounded-full border border-accent-electric/[0.04] pointer-events-none" />
-    </footer>
-  );
+const SHORT = {
+  seo: "SEO, AEO & GEO",
+  "social-media-marketing": "Social Media Marketing",
+  "paid-media": "Paid Media Marketing",
+  "web-dev": "Website Development",
+  branding: "Branding, Design & Strategy",
+  photography: "Photography",
+  "hotstar-marketing": "Hotstar Marketing",
+  "influencer-marketing": "Influencer Marketing",
 };
 
-export default Footer;
+const COMPANY = [
+  ["About us", "/about/"],
+  ["Services", "/services/"],
+  ["Portfolio", "/portfolio/"],
+  ["Blog", "/blog/"],
+  ["FAQ", "/faq/"],
+  ["Glossary", "/glossary/"],
+  ["Contact", "/contact/"],
+];
+
+const REGIONS = [
+  ["United States", "/us/"],
+  ["United Kingdom", "/uk/"],
+  ["Canada", "/ca/"],
+  ["Australia", "/au/"],
+];
+
+const FB_PATH = '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5H15l.5-3.5h-3V6.8c0-.5.4-.8.8-.8H15z"/>';
+const SOCIAL = [
+  ["Instagram", "https://www.instagram.com/brandinghours_com/", "ig"],
+  ["Facebook", "https://www.facebook.com/profile.php?id=61576789070336", null],
+  ["YouTube", "https://www.youtube.com/@Brandinghourhours", "yt"],
+  ["LinkedIn", "https://www.linkedin.com/company/107387708/", "li"],
+  ["WhatsApp", WA, "wa"],
+];
+
+export default function Footer() {
+  return (
+    <footer className="site-foot">
+      <section className="wrap fcta">
+        <div className="fcta-txt">
+          <p className="eyebrow">Partner with the Visionaries</p>
+          <h2 className="h-xl">Ready to build something unforgettable?</h2>
+          <p className="lead">
+            We live for creating magical brand experiences — from the first spark to the final reveal.
+          </p>
+          <div className="row-btns">
+            <Link className="btn btn-primary" href="/contact/">
+              Contact Us <BhIcon name="arrow" />
+            </Link>
+            <p className="fcontact">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a> <span aria-hidden="true">·</span> <a href={TEL}>{PHONE}</a>
+            </p>
+          </div>
+        </div>
+        <div className="hand hand-foot" aria-hidden="true">
+          <img src="/assets/hands/hand-reach-cta.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <div className="wrap fgrid">
+        <div className="fbrand">
+          <Link className="logo" href="/" aria-label="Branding Hours home">
+            <img src="/assets/brand/logo-bh-light.png" alt="Branding Hours" width="168" height="50" loading="lazy" />
+          </Link>
+          <p>From vision to value</p>
+          <div className="socials">
+            {SOCIAL.map(([n, u, i]) => (
+              <a key={n} href={u} target="_blank" rel="noopener noreferrer" aria-label={n}>
+                {i ? (
+                  <BhIcon name={i} />
+                ) : (
+                  <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: FB_PATH }} />
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+        <nav className="fcol" aria-label="Company">
+          <p className="mono">Company</p>
+          {COMPANY.map(([t, h]) => (
+            <Link key={h} href={h}>
+              {t}
+            </Link>
+          ))}
+        </nav>
+        <nav className="fcol" aria-label="Services">
+          <p className="mono">Services</p>
+          {SERVICES.map((s) => (
+            <Link key={s.slug} href={`/services/${s.slug}/`}>
+              {SHORT[s.slug]}
+            </Link>
+          ))}
+        </nav>
+        <div className="fcol fcol-find">
+          <p className="mono">Find us</p>
+          <address className="addr">{ADDRESS}</address>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={TEL}>{PHONE}</a>
+        </div>
+        <nav className="fcol" aria-label="Regions we serve">
+          <p className="mono">Regions we serve</p>
+          {REGIONS.map(([t, h]) => (
+            <Link key={h} href={h}>
+              {t}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className="wrap fbottom">
+        <p>© {new Date().getFullYear()} Branding Hours. All rights reserved.</p>
+        <p className="mono">Strategy · Design · Growth</p>
+      </div>
+      <div className="wordmark" aria-hidden="true">
+        BRANDING HOURS
+      </div>
+    </footer>
+  );
+}
