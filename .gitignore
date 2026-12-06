@@ -45,3 +45,9 @@ next-env.d.ts
 
 # private preview copy (scripts/preview-export.mjs)
 /.preview/
+
+# manual-upload package
+/brandinghours-site-upload.zip
+
+# local download of the old live site (backup before the redesign launch)
+/live-backup-2026-12-06/
