@@ -110,9 +110,9 @@
 
 /* ---------- live (pinned) mode ---------- */
 html.flick.flick-snap{scroll-snap-type:y proximity} /* opt-in; default is the JS settle in flick.js */
-html.flick .fstage{height:calc(var(--n) * 100svh)}
+html.flick .fstage{height:100svh;min-height:560px}
 html.flick .fs-snap{display:block;position:absolute;left:0;width:1px;height:1px;top:calc(var(--k) * 100svh);scroll-snap-align:start;pointer-events:none}
-html.flick .fs-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+html.flick .fs-pin{position:relative;height:100%;overflow:hidden;isolation:isolate}
 html.flick .fs-in{position:relative;z-index:1;height:100%;width:100%;max-width:1240px;margin:0 auto;padding:calc(var(--head-h) + 8px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 html.flick .fs-text{position:relative;z-index:4;align-self:center}
 html.flick .fs-steps{display:grid}
@@ -186,3 +186,17 @@ html:not(.flick) .fs-step .fs-card{position:relative;inset:auto;left:0;top:0;wid
 html.flick .fstage.has-scene .fs-vis-box{max-height:calc(100svh - var(--head-h) - 40px)}
 @media (max-width:760px){html.flick .fstage.has-scene .fs-vis-box{width:auto;height:42svh;max-height:none}}
 html:not(.flick) .fstage.has-scene .fs-vis-box{width:min(100%,460px)}
+
+/* Free-scroll controls (Dec 2026): the stage is one screen; ← dots → sit centred at its foot */
+.fs-arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(140,170,240,.35);background:rgba(8,24,56,.7);color:var(--txt);font:400 18px/1 var(--fb);cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s,opacity .2s}
+.fs-arr:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.fs-arr:disabled{opacity:.3;cursor:default}
+html.flick .fs-count{left:50%;right:auto;top:auto;bottom:22px;transform:translateX(-50%);flex-direction:row}
+html.flick .fs-dots{flex-direction:row}
+@media (max-width:760px){
+  html.flick .fs-count{left:50%;right:auto;top:auto;bottom:12px;transform:translateX(-50%)}
+  html.flick .fs-dots{flex-direction:row}
+  html.flick .fs-dot{width:16px;height:22px}
+  html.flick .fs-dots:has(.fs-dot:nth-child(9)) .fs-dot{width:12px;height:22px}
+}
+html:not(.flick) .fs-arr{display:none}

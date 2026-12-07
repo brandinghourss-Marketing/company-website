@@ -3,12 +3,14 @@
 import Link from "next/link";
 import landing from "../../public/data/landing.json";
 import { hreflangLanguages } from "@/lib/seo";
-import FlickStage from "@/Components/Flick/FlickStage";
-import { SCENES } from "@/Components/Scenes";
+import Hero3D from "@/Components/Hero3D/Hero3D";
+import ServiceMotion from "@/Components/Motion/ServiceMotion";
+import { MOTION_KIND } from "@/Components/Motion/motion-data";
+import WorkRail from "@/Components/Rails/WorkRail";
+import "@/Components/Rails/rails.css";
 import BhIcon, { SERVICE_META } from "@/Components/Icons/BhIcon";
 import Results from "@/Components/Results/Results";
 import FaqList from "@/Components/Accordion/FaqList";
-import { workSteps } from "@/Components/Work/work";
 
 export const metadata = {
   alternates: {
@@ -34,40 +36,11 @@ const plain = (s) => String(s).replace(/<[^>]+>/g, "");
 const nn = (i) => String(i + 1).padStart(2, "0");
 const items = landing.services.items;
 const total = String(items.length).padStart(2, "0");
-const NUMBER_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
-// 1. Hero: one flick per service; the hand presses that service's tile. Step 1 carries the real H1.
-const heroSteps = items.map((s, i) => {
-  const m = SERVICE_META[s.slug];
-  return {
-    tag: i === 0 ? "h1" : "h2",
-    title: i === 0 ? landing.hero.title : s.title,
-    aw: i === 0 ? "Success" : m.aw,
-    line2: i === 0 ? s.title : "",
-    kicker: i === 0 ? landing.hero.subtitle : `Service ${nn(i)} / ${total}`,
-    sub: s.description,
-    icon: m.icon,
-    accent: SCENES[m.scene].accent,
-    info: { label: "What's included", items: s.pointers.slice(0, 3) },
-    link: { href: `/services/${s.slug}/`, label: `Explore ${m.short}` },
-  };
-});
-const heroTiles = items.map((s, i) => ({ icon: SERVICE_META[s.slug].icon, for: [i] }));
-
-// 7. "Eight services. Count them.": one step per service with its accent (owner's decision, not a process)
-const countSteps = items.map((s, i) => {
-  const m = SERVICE_META[s.slug];
-  return {
-    kicker: `Service ${nn(i)} / ${total}`,
-    title: s.title,
-    aw: m.aw,
-    sub: s.description,
-    accent: SCENES[m.scene].accent,
-    icon: m.icon,
-    link: { href: `/services/${s.slug}/`, label: `Explore ${m.short}` },
-  };
-});
-const countTiles = items.map((_, i) => ({ text: nn(i), for: [i] }));
+// 1. Hero: the 8 services orbit the hand in 3D; each takes the front in turn (owner, Dec 2026: no pinned stages)
+const ORBIT_COLORS = ["#4F7CFF", "#00D4FF", "#F5A623", "#8B5CF6", "#FF6B6B", "#00D4FF", "#4F7CFF", "#F5A623"];
+const ORBIT_LABELS = ["SEO", "Social", "Ads", "Web", "Brand", "Photo", "OTT", "Creators"];
+const orbit = items.map((s, i) => ({ kind: MOTION_KIND[s.slug], label: ORBIT_LABELS[i] || SERVICE_META[s.slug].short, full: s.title, color: ORBIT_COLORS[i % 8] }));
 
 // 4. statement: "At Branding Hours, design is … motion." + "Every solution …"
 const collab = plain(landing.collaborate.text);
@@ -89,22 +62,32 @@ export default function Home() {
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-        <FlickStage
+        <Hero3D
           label="Our services"
-          kind="press"
-          hero
-          tiles={heroTiles}
-          steps={heroSteps}
+          eyebrow={landing.hero.subtitle}
+          title={
+            <h1>
+              {landing.hero.title.replace(/s*Success.$/, "")} <em className="aw">Success.</em>
+            </h1>
+          }
+          items={orbit}
           cta={
             <>
               <Link className="btn btn-primary" href="/contact/">
-                {landing.hero.buttonText.replace(/\s*↗$/, "")} <BhIcon name="arrow" />
+                {landing.hero.buttonText.replace(/s*↗$/, "")} <BhIcon name="arrow" />
               </Link>
-              <Link className="btn btn-ghost" href="/services/">
-                Explore services <BhIcon name="right" />
+              <Link className="btn btn-ghost" href="#work">
+                See our work <BhIcon name="right" />
               </Link>
             </>
           }
+          jump={[
+            { href: "#services", label: "Services" },
+            { href: "#work", label: "Work" },
+            { href: "#results", label: "Results" },
+            { href: "#tools", label: "Tools" },
+            { href: "#faq", label: "FAQs" },
+          ]}
         />
 
         {/* 2. vision / statement */}
@@ -123,31 +106,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. services grid */}
-        <section className="sec">
+        {/* 3. services: one sideways swipe row, each card plays its motion graphic; never holds the page scroll */}
+        <section className="sec" id="services">
           <div className="wrap">
             <p className="eyebrow">{landing.services.subtitle}</p>
-            <div className="sec-head">
+            <div className="svr-head">
               <h2 className="h-lg">{landing.services.title}</h2>
-              <Link className="link-more mono" href="/services/">
-                All services →
-              </Link>
+              <span className="svr-hint">
+                Swipe for all {items.length} · <Link href="/services/">All services →</Link>
+              </span>
             </div>
-            <div className="grid g2">
+            <div className="svr">
               {items.map((s, i) => (
-                <Link
-                  key={s.slug}
-                  className={`glass card svc-card reveal${s.slug === "web-dev" ? " is-active" : ""}`}
-                  href={`/services/${s.slug}/`}
-                >
-                  <div className="card-top">
-                    <span className="tile">
-                      <BhIcon name={SERVICE_META[s.slug].icon} />
-                    </span>
-                    <span className="mono">
+                <Link key={s.slug} className="svr-card" href={`/services/${s.slug}/`}>
+                  <ServiceMotion slug={s.slug} />
+                  <span className="mono">
+                    <span>
                       {nn(i)} / {total}
                     </span>
-                  </div>
+                    <BhIcon name={SERVICE_META[s.slug].icon} />
+                  </span>
                   <h3>{s.title}</h3>
                   <p>{s.description}</p>
                   <span className="more mono">Learn More →</span>
@@ -168,20 +146,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. Work: the hand holds each project's screenshot */}
-        <FlickStage
-          label="Our work"
-          kind="card"
+        {/* 5. Work: projects in one line; a number or the arrows flick the next one to the front */}
+        <WorkRail
           id="work"
           head={
             <>
               <p className="eyebrow">Our Work</p>
-              <h2>
+              <h2 className="h-lg">
                 Brands We&apos;ve <em className="aw">Transformed</em>
               </h2>
             </>
           }
-          steps={workSteps()}
           cta={
             <Link className="btn btn-primary" href="/portfolio/">
               View All Projects <BhIcon name="arrow" />
@@ -192,24 +167,8 @@ export default function Home() {
         {/* 6. results */}
         <Results />
 
-        {/* 7. eight services, counted */}
-        <FlickStage
-          label="Our services, counted"
-          kind="count"
-          head={
-            <>
-              <p className="eyebrow">What We Do</p>
-              <h2>
-                {NUMBER_WORDS[items.length] || items.length} services. <em className="aw">Count</em> them.
-              </h2>
-            </>
-          }
-          tiles={countTiles}
-          steps={countSteps}
-        />
-
         {/* 8. tools */}
-        <section className="sec">
+        <section className="sec" id="tools">
           <div className="wrap">
             <p className="eyebrow">{landing.tools.subtitle}</p>
             <h2 className="h-lg reveal">{landing.tools.title}</h2>
@@ -224,7 +183,7 @@ export default function Home() {
         </section>
 
         {/* 9. FAQ */}
-        <section className="sec">
+        <section className="sec" id="faq">
           <div className="wrap split-faq">
             <div>
               <p className="eyebrow">{landing.faq.subtitle}</p>
