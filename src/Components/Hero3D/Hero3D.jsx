@@ -14,29 +14,19 @@ import "./hero3d.css";
 
 const nn = (i) => String(i + 1).padStart(2, "0");
 
-function stepKeyframes(name, n, holdPct) {
-  const seg = 100 / n;
-  let s = "";
-  for (let i = 0; i < n; i++) {
-    const a = +(i * seg).toFixed(3), b = +(i * seg + seg * holdPct).toFixed(3);
-    s += `${a}%,${b}%{transform:rotateY(${(-i * 360) / n}deg)}`;
-  }
-  return `@keyframes ${name}{${s}100%{transform:rotateY(-360deg)}}`;
-}
-
 const CUBE = ["search", "insta", "mega", "code", "pen", "camera"];
 
 export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3, label, hand = "hero-press", cube = CUBE, className = "" }) {
   const n = items.length;
   const cycle = n * hold;
   const cards = items.some((it) => it.kind);
-  const name = `h3d-step-${n}`;
-  const spot = `h3d-spot-${n}`;
+    const spot = `h3d-spot-${n}`;
   const seg = 100 / n;
+  // continuous circle: card i passes the front at i * hold seconds; spotlight and caption are centred on that moment
+  const w = (seg * 0.45).toFixed(2), w2 = (100 - seg * 0.45).toFixed(2), p = (seg * 0.2).toFixed(2), p2 = (100 - seg * 0.2).toFixed(2);
   const css =
-    stepKeyframes(name, n, 0.72) +
-    `@keyframes ${spot}{0%{transform:scale(1)}${(seg * 0.12).toFixed(2)}%,${(seg * 0.72).toFixed(2)}%{transform:scale(var(--h3d-big)) translateZ(var(--h3d-pop))}${seg.toFixed(2)}%,100%{transform:scale(1)}}` +
-    `@keyframes h3d-cap-${n}{0%{opacity:0;transform:translateY(10px)}${(seg * 0.12).toFixed(2)}%,${(seg * 0.75).toFixed(2)}%{opacity:1;transform:none}${(seg * 0.95).toFixed(2)}%,100%{opacity:0;transform:translateY(-10px)}}`;
+    `@keyframes ${spot}{0%,${p}%{transform:scale(var(--h3d-big)) translateZ(var(--h3d-pop))}${w}%,${w2}%{transform:scale(1)}${p2}%,100%{transform:scale(var(--h3d-big)) translateZ(var(--h3d-pop))}}` +
+    `@keyframes h3d-cap-${n}{0%,${p}%{opacity:1;transform:none}${w}%,${w2}%{opacity:0}${p2}%,100%{opacity:1;transform:none}}`;
 
   return (
     <section className={`h3d${cards ? " h3d-cards" : " h3d-pills"}${className ? " " + className : ""}`} aria-label={label} style={{ "--h3d-n": n, "--h3d-cycle": `${cycle}s` }}>
@@ -67,10 +57,11 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
             <i className="h3d-gyro g2" />
             <i className="h3d-gyro g3" />
             <div className="h3d-wobble">
-              <div className="h3d-ring" style={{ animationName: name }}>
+              <div className="h3d-ring">
                 {items.map((it, i) => (
                   <div key={i} className="h3d-slot" style={{ transform: `rotateY(${(i * 360) / n}deg) translateZ(var(--h3d-r))` }}>
-                    <div className="h3d-spot" style={{ animationName: spot, animationDelay: `${i * hold}s` }}>
+                    <div className="h3d-face3" style={{ "--a": `${(i * 360) / n}deg` }}>
+                    <div className="h3d-spot" style={{ animationName: spot, animationDelay: `${i * hold - cycle}s` }}>
                       {it.kind ? (
                         <div className="h3d-card" style={{ "--c": it.color || "#4F7CFF", animationDelay: `${i * 0.35}s` }}>
                           <ServiceMotion kind={it.kind} />
@@ -85,6 +76,7 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
                           {it.label}
                         </div>
                       )}
+                    </div>
                     </div>
                   </div>
                 ))}
@@ -105,7 +97,7 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
           </HeroTilt>
           <div className="h3d-caps">
             {items.map((it, i) => (
-              <div key={i} className="h3d-cap" style={{ animationName: `h3d-cap-${n}`, animationDelay: `${i * hold}s`, "--c": it.color || "#4F7CFF" }}>
+              <div key={i} className="h3d-cap" style={{ animationName: `h3d-cap-${n}`, animationDelay: `${i * hold - cycle}s`, "--c": it.color || "#4F7CFF" }}>
                 <small>
                   {nn(i)} / {String(n).padStart(2, "0")}
                 </small>
