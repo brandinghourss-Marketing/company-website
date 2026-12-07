@@ -2,7 +2,7 @@
 // WorkRail: the projects in one line (01 02 03 …). A number or the ← → arrows bring that project to the front:
 // the hand flicks and the cards swing round in 3D. A sideways swipe does the same on phones. Never pins the page.
 import { useRef, useState } from "react";
-import { PROJECTS, hostOf } from "@/Components/Work/work";
+import { PROJECTS } from "@/Components/Work/work";
 import "./rails.css";
 
 const nn = (i) => String(i + 1).padStart(2, "0");
@@ -12,11 +12,16 @@ export default function WorkRail({ head, cta, id }) {
   const n = list.length;
   const [cur, setCur] = useState(0);
   const [flick, setFlick] = useState(0);
+  const [dir, setDir] = useState(1);
   const touch = useRef(null);
 
   const go = (i) => {
     const t = ((i % n) + n) % n;
     if (t === cur) return;
+    let d = t - cur;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    setDir(d > 0 ? 1 : -1);
     setCur(t);
     setFlick((f) => f + 1);
   };
@@ -33,14 +38,10 @@ export default function WorkRail({ head, cta, id }) {
         <div className="wrl-bar">
           <div className="wrl-nums" role="group" aria-label="Projects" onKeyDown={onKey}>
             {list.map((q, i) => (
-              <button key={q.name} type="button" className="wrl-num" aria-current={i === cur ? "true" : undefined} onClick={() => go(i)}>
-                <span>{nn(i)}</span> {q.name}
+              <button key={q.name} type="button" className="wrl-num" aria-current={i === cur ? "true" : undefined} aria-label={`Project ${nn(i)}`} onClick={() => go(i)}>
+                {nn(i)}
               </button>
             ))}
-          </div>
-          <div className="wrl-arrows">
-            <button type="button" className="fs-arr wrl-arr" aria-label="Previous project" onClick={() => go(cur - 1)}>←</button>
-            <button type="button" className="fs-arr wrl-arr" aria-label="Next project" onClick={() => go(cur + 1)}>→</button>
           </div>
         </div>
 
@@ -70,11 +71,13 @@ export default function WorkRail({ head, cta, id }) {
                 aria-hidden={o === 0 ? undefined : "true"}
                 style={{ "--o": o, "--a": a, zIndex: 20 - a, opacity: a > 2 ? 0 : a === 2 ? 0.25 : a === 1 ? 0.55 : 1 }}
               >
-                <img src={q.image} alt={`${q.name} website homepage`} width="960" height="600" loading="lazy" decoding="async" />
+                <img src={q.image} alt={`Project ${nn(i)} website homepage`} width="960" height="600" loading="lazy" decoding="async" />
               </a>
             );
           })}
-          <img key={flick} className={`wrl-hand${flick ? " flick" : ""}`} src="/assets/hands/fhand-hold-card.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" aria-hidden="true" />
+          <button type="button" className="wrl-arr wrl-prev" aria-label="Previous project" onClick={() => go(cur - 1)}>←</button>
+          <button type="button" className="wrl-arr wrl-next" aria-label="Next project" onClick={() => go(cur + 1)}>→</button>
+          <img key={flick} className={`wrl-hand${flick ? (dir > 0 ? " flick" : " flick-back") : ""}`} src="/assets/hands/fhand-hold-card.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" aria-hidden="true" />
         </div>
 
         <div className="wrl-info" aria-live="polite">
@@ -82,11 +85,9 @@ export default function WorkRail({ head, cta, id }) {
             {nn(cur)} / {String(n).padStart(2, "0")} · {p.category}
             {p.isNew ? " · New" : ""}
           </p>
-          <h3>{p.name}</h3>
           <p className="wrl-desc">{p.desc}</p>
           <a className="link-more mono" href={p.url} target="_blank" rel="noopener">
-            {hostOf(p.url)}
-            {p.note ? ` · ${p.note}` : ""} ↗
+            Visit the live site{p.note ? ` · ${p.note}` : ""} ↗
           </a>
         </div>
         {cta ? <div className="row-btns wrl-cta">{cta}</div> : null}
