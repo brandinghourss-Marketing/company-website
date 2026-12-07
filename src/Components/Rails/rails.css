@@ -46,3 +46,40 @@
 .wrl-card{top:24px}
 .wrl-arr{top:calc(24px + var(--w) * .3125)}
 .wrl-hand{bottom:-2%}
+
+/* Blueprint -> Live (Dec 2026, replaces the hand): each time a project comes to the front it is
+   drawn as a wireframe blueprint, then a light scan sweeps across and reveals the finished live site.
+   It tells the section's story, "brands we've transformed", in one second. */
+.wrl-stage{height:calc(24px + var(--w) * .625 + clamp(56px,6vw,90px))}
+.wrl-card{transition-property:transform,opacity,box-shadow}
+.wrl-card.is-on{box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(79,124,255,.5),0 0 60px rgba(79,124,255,.25)}
+.wrl-floor{position:absolute;left:50%;top:calc(24px + var(--w) * .625);width:calc(var(--w) * 1.05);height:clamp(40px,5vw,70px);transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 30%,rgba(79,124,255,.45),rgba(25,213,255,.12) 55%,transparent 75%);filter:blur(6px);pointer-events:none;z-index:1}
+.wrl-build{position:absolute;inset:0;pointer-events:none;--d:1.15s}
+.wrl-bp{position:absolute;inset:0;background:
+  linear-gradient(rgba(25,213,255,.14) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,rgba(25,213,255,.14) 1px,transparent 1px) 0 0/24px 24px,
+  #071437;clip-path:inset(0 0 0 0);animation:wrl-wipe var(--d) cubic-bezier(.6,0,.3,1) .55s forwards}
+.wrl-build.back .wrl-bp{animation-name:wrl-wipe-back}
+.wrl-bp i{position:absolute;border:1.5px dashed rgba(25,213,255,.7);border-radius:6px;opacity:0;animation:wrl-draw .35s ease-out forwards}
+.bp-nav{left:4%;right:4%;top:5%;height:7%;animation-delay:0s!important}
+.bp-hero{left:4%;width:44%;top:18%;height:40%;animation-delay:.06s!important;background:rgba(25,213,255,.06)}
+.bp-line{left:53%;height:5%;border-style:solid!important;border-width:0 0 3px!important;border-radius:0!important}
+.bp-line.l1{top:24%;width:38%;animation-delay:.1s!important}
+.bp-line.l2{top:34%;width:28%;animation-delay:.14s!important}
+.bp-btn{left:53%;top:45%;width:15%;height:8%;border-radius:999px!important;animation-delay:.18s!important}
+.bp-card{top:66%;height:26%;width:28.5%;animation-delay:.22s!important}
+.bp-card.c1{left:4%}.bp-card.c2{left:35.75%;animation-delay:.26s!important}.bp-card.c3{left:67.5%;animation-delay:.3s!important}
+.wrl-scan{position:absolute;top:0;bottom:0;left:0;width:3px;background:#7fe8ff;box-shadow:0 0 18px 6px rgba(25,213,255,.75),0 0 60px 20px rgba(79,124,255,.4);opacity:0;animation:wrl-scan var(--d) cubic-bezier(.6,0,.3,1) .55s forwards}
+.wrl-build.back .wrl-scan{animation-name:wrl-scan-back}
+.wrl-tag{position:absolute;left:12px;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.wrl-tag b{position:absolute;left:0;top:0;white-space:nowrap;padding:6px 10px;border-radius:999px;font-weight:500}
+.t-bp{background:rgba(7,20,55,.85);color:#7fe8ff;border:1px solid rgba(25,213,255,.5);animation:wrl-out .3s ease 1.4s forwards}
+.t-live{background:rgba(10,40,24,.85);color:#5dffa4;border:1px solid rgba(93,255,164,.5);opacity:0;animation:wrl-live 2.6s ease 1.55s forwards}
+@keyframes wrl-draw{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes wrl-wipe{to{clip-path:inset(0 0 0 100%)}}
+@keyframes wrl-wipe-back{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+@keyframes wrl-scan{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes wrl-scan-back{0%{left:100%;opacity:1}92%{opacity:1}100%{left:0;opacity:0}}
+@keyframes wrl-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes wrl-live{0%{opacity:0;transform:translateY(6px)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wrl-build{display:none}}
