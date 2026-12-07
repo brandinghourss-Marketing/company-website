@@ -49,6 +49,7 @@ export default function ServiceDetail({ service }) {
           }
           sub={service.description}
           items={parts}
+          cube={Array(6).fill(m.icon)}
           cta={
             <>
               <a className="btn btn-primary" href="#consult">

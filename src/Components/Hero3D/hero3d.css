@@ -58,3 +58,30 @@
   .h3d *,.h3d-ring,.h3d-spot,.h3d-cap{animation:none!important}
   .h3d-cap:first-child{opacity:1}
 }
+
+/* --- extra 3D layer (owner, Dec 2026: "more creative 3D animation" in the hero) --- */
+.h3d-vis{perspective:1600px}
+.h3d-stage{transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.h3d-floor{align-self:end;width:170%;height:58%;margin-bottom:-6%;transform:perspective(700px) rotateX(74deg);transform-origin:50% 100%;
+  background-image:linear-gradient(rgba(79,124,255,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(79,124,255,.45) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 50% 85% at 50% 100%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse 50% 85% at 50% 100%,#000 25%,transparent 72%);animation:h3d-floor 1.6s linear infinite;pointer-events:none}
+.h3d-cube{--cs:calc(var(--h3d-s) * .15);width:var(--cs);height:var(--cs);align-self:start;margin-top:5%;transform-style:preserve-3d;animation:h3d-cube 10s linear infinite}
+.h3d-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:12%;background:linear-gradient(135deg,rgba(79,124,255,.38),rgba(0,212,255,.12));border:1px solid rgba(0,212,255,.7);box-shadow:inset 0 0 18px rgba(0,212,255,.45),0 0 24px rgba(79,124,255,.35);color:#EEF3FF;backface-visibility:visible}
+.h3d-face svg{width:46%;height:46%}
+.h3d-face.f1{transform:translateZ(calc(var(--cs) / 2))}
+.h3d-face.f2{transform:rotateY(90deg) translateZ(calc(var(--cs) / 2))}
+.h3d-face.f3{transform:rotateY(180deg) translateZ(calc(var(--cs) / 2))}
+.h3d-face.f4{transform:rotateY(-90deg) translateZ(calc(var(--cs) / 2))}
+.h3d-face.f5{transform:rotateX(90deg) translateZ(calc(var(--cs) / 2))}
+.h3d-face.f6{transform:rotateX(-90deg) translateZ(calc(var(--cs) / 2))}
+.h3d-beam{align-self:end;width:9%;height:42%;margin-bottom:8%;border-radius:50%;background:linear-gradient(to bottom,transparent,rgba(0,212,255,.75) 55%,transparent);filter:blur(8px);opacity:0;animation:h3d-beam 3s ease-in-out infinite;pointer-events:none}
+.h3d-copy{perspective:900px}
+.h3d-copy h1{transform-origin:50% 100%;animation:h3d-h1 .9s cubic-bezier(.2,.8,.2,1) both}
+.h3d-eyebrow,.h3d-sub,.h3d-cta,.h3d-jump{animation:h3d-up .8s cubic-bezier(.2,.8,.2,1) both}
+.h3d-sub{animation-delay:.15s}.h3d-cta{animation-delay:.25s}.h3d-jump{animation-delay:.35s}
+@keyframes h3d-floor{from{background-position:0 0}to{background-position:0 44px}}
+@keyframes h3d-cube{0%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0)}50%{transform:translateY(-10px) rotateX(180deg) rotateY(360deg) rotateZ(45deg)}100%{transform:translateY(0) rotateX(360deg) rotateY(720deg) rotateZ(0)}}
+@keyframes h3d-beam{0%,100%{opacity:0;transform:scaleY(.4)}35%,65%{opacity:1;transform:scaleY(1)}}
+@keyframes h3d-h1{from{opacity:.15;transform:rotateX(70deg) translateY(30px)}to{opacity:1;transform:none}}
+@keyframes h3d-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.h3d-stage{transform:none!important}.h3d-beam{opacity:.5}}

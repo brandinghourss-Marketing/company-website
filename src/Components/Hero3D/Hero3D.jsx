@@ -1,11 +1,15 @@
 // Hero3D: one-screen hero (never pinned). Left: copy (h1, sub, buttons, jump links). Right: the hand turns in 3D
 // inside three gyro rings while the items orbit it on a tilting ring. Every `hold` seconds the ring swings the next
-// item to the front, enlarges it and names it under the hand. Pure CSS (server component); with
+// item to the front, enlarges it and names it under the hand. Around it: a moving perspective floor grid, a glass
+// cube spinning on every axis at the fingertip, a light beam that pulses with each spotlight, and the whole stage
+// tilts towards the mouse (HeroTilt). The headline flips up in 3D on load. CSS only apart from the tilt; with
 // prefers-reduced-motion everything stands still.
 //
 // items: [{ kind?, label, full?, color?, href? }]
 //   kind  -> a ServiceMotion card (looping motion graphic); without kind -> a text pill
 import ServiceMotion from "@/Components/Motion/ServiceMotion";
+import BhIcon from "@/Components/Icons/BhIcon";
+import HeroTilt from "./HeroTilt";
 import "./hero3d.css";
 
 const nn = (i) => String(i + 1).padStart(2, "0");
@@ -20,7 +24,9 @@ function stepKeyframes(name, n, holdPct) {
   return `@keyframes ${name}{${s}100%{transform:rotateY(-360deg)}}`;
 }
 
-export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3, label, hand = "hero-press", className = "" }) {
+const CUBE = ["search", "insta", "mega", "code", "pen", "camera"];
+
+export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3, label, hand = "hero-press", cube = CUBE, className = "" }) {
   const n = items.length;
   const cycle = n * hold;
   const cards = items.some((it) => it.kind);
@@ -54,7 +60,8 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
         </div>
 
         <div className="h3d-vis" aria-hidden="true">
-          <div className="h3d-stage">
+          <HeroTilt className="h3d-stage">
+            <i className="h3d-floor" />
             <i className="h3d-glow" />
             <i className="h3d-gyro g1" />
             <i className="h3d-gyro g2" />
@@ -83,11 +90,19 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
                 ))}
               </div>
             </div>
+            <i className="h3d-beam" style={{ animationDuration: `${hold}s` }} />
+            <div className="h3d-cube">
+              {cube.slice(0, 6).map((ic, i) => (
+                <span key={i} className={`h3d-face f${i + 1}`}>
+                  <BhIcon name={ic} />
+                </span>
+              ))}
+            </div>
             <span className="h3d-sparks">
               <i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
             </span>
             <img className="h3d-hand" src={`/assets/hands/fhand-${hand}.webp`} alt="" width="1000" height="1250" fetchPriority="high" decoding="async" />
-          </div>
+          </HeroTilt>
           <div className="h3d-caps">
             {items.map((it, i) => (
               <div key={i} className="h3d-cap" style={{ animationName: `h3d-cap-${n}`, animationDelay: `${i * hold}s`, "--c": it.color || "#4F7CFF" }}>
