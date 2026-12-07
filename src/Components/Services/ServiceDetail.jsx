@@ -1,11 +1,12 @@
 // /services/[slug]/ body (server component). Layout follows the approved prototype
 // (branding-hours-redesign/out/services/*.html); copy comes from public/data/landing.json.
 import Link from "next/link";
-import FlickStage from "@/Components/Flick/FlickStage";
-import { ServiceScene, SCENES } from "@/Components/Scenes";
+import Hero3D from "@/Components/Hero3D/Hero3D";
+import ServiceMotion from "@/Components/Motion/ServiceMotion";
+import { SCENES } from "@/Components/Scenes";
 import BhIcon, { SERVICE_META } from "@/Components/Icons/BhIcon";
 import { Accent, Eyebrow, ServiceForm, WaButton } from "./parts";
-import { SERVICES, SVC_FLICK, SVC_IMG, bySlug, nn, sentences } from "./services-data";
+import { SERVICES, bySlug, nn } from "./services-data";
 import "./services.css";
 
 export default function ServiceDetail({ service }) {
@@ -13,18 +14,13 @@ export default function ServiceDetail({ service }) {
   const m = SERVICE_META[slug];
   const key = m.scene;
   const index = SERVICES.findIndex((s) => s.slug === slug);
-  const sent = sentences(service.directAnswer);
   const staff = service.staffAugmentation;
 
-  const heroSteps = (SVC_FLICK[slug] || []).map(([title, inc, si], gi) => ({
-    kicker: `${SCENES[key].steps[gi] ?? title} · ${nn(gi)}`,
-    title,
-    pose: null,
-    sub: si >= 0 ? sent[si] : staff?.description,
-    info: { label: "What's included", items: inc.map((j) => service.pointers[j]).filter(Boolean) },
-  }));
+  // hero orbit: this service's own parts (SEO / AEO / GEO …) swing to the front one by one
+  const sc = SCENES[key];
+  const parts = (sc?.steps || []).map((label) => ({ label, color: sc.accent }));
 
-  const howSteps = (service.process || []).map((p, j) => ({ kicker: `Step ${nn(j)}`, title: p.title, sub: p.description }));
+  const howSteps = service.process || [];
   const related = (service.relatedServices || []).map((s) => bySlug[s]).filter(Boolean);
 
   const faqSchema = service.faqs?.length
@@ -39,22 +35,20 @@ export default function ServiceDetail({ service }) {
     <div className={`bh-page sv-page svc-${key}`}>
       <div className="sky" aria-hidden="true" />
       <main id="main">
-        <FlickStage
+        <Hero3D
           label={service.title}
-          kind="press"
-          hero
-          scene={<ServiceScene name={key} />}
-          head={
-            <>
-              <p className="crumbs mono">
-                <Link href="/services/">Our Services</Link> / {nn(index)}
-              </p>
-              <h1>
-                <Accent text={service.title} word={m.aw} />
-              </h1>
-            </>
+          eyebrow={
+            <span className="crumbs">
+              <Link href="/services/">Our Services</Link> / {nn(index)}
+            </span>
           }
-          steps={heroSteps}
+          title={
+            <h1>
+              <Accent text={service.title} word={m.aw} />
+            </h1>
+          }
+          sub={service.description}
+          items={parts}
           cta={
             <>
               <a className="btn btn-primary" href="#consult">
@@ -63,6 +57,12 @@ export default function ServiceDetail({ service }) {
               <WaButton />
             </>
           }
+          jump={[
+            { href: "#included", label: "What's included" },
+            ...(howSteps.length ? [{ href: "#how", label: "How we work" }] : []),
+            ...(service.faqs?.length ? [{ href: "#faqs", label: "FAQs" }] : []),
+            { href: "#consult", label: "Contact" },
+          ]}
         />
 
         {service.directAnswer ? (
@@ -73,14 +73,14 @@ export default function ServiceDetail({ service }) {
                 <h2 className="h-lg">What is {service.title}?</h2>
                 <p className="lead">{service.directAnswer}</p>
               </div>
-              <figure className="glass sv-img reveal">
-                <img src={SVC_IMG[slug]} alt={`${service.title} illustration`} width="800" height="800" loading="lazy" decoding="async" />
+              <figure className="glass sv-img sv-motion reveal">
+                <ServiceMotion slug={slug} label={`${service.title}: animated illustration`} />
               </figure>
             </div>
           </section>
         ) : null}
 
-        <section className="sec">
+        <section className="sec" id="included">
           <div className="wrap">
             <Eyebrow>Scope</Eyebrow>
             <h2 className="h-lg reveal">What&apos;s Included</h2>
@@ -125,20 +125,26 @@ export default function ServiceDetail({ service }) {
         ) : null}
 
         {howSteps.length ? (
-          <FlickStage
-            label={`How we work: ${service.title}`}
-            kind="count"
-            head={
-              <>
-                <Eyebrow>How We Work</Eyebrow>
-                <h2>
+          <section className="sec" id="how">
+            <div className="wrap">
+              <Eyebrow>How We Work</Eyebrow>
+              <div className="sv-how-head">
+                <h2 className="h-lg reveal">
                   {["", "One", "Two", "Three", "Four", "Five", "Six"][howSteps.length] || howSteps.length} steps. Count them.
                 </h2>
-              </>
-            }
-            tiles={howSteps.map((_, j) => ({ text: nn(j), for: [j] }))}
-            steps={howSteps}
-          />
+                <img className="sv-how-hand" src="/assets/hands/fhand-count-four.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" aria-hidden="true" />
+              </div>
+              <ol className="sv-how">
+                {howSteps.map((p, j) => (
+                  <li key={j} className="glass reveal" style={{ "--d": `${j * 0.12}s` }}>
+                    <span className="sv-how-n">{nn(j)}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
         ) : null}
 
         {service.industries?.length ? (
@@ -159,7 +165,7 @@ export default function ServiceDetail({ service }) {
         ) : null}
 
         {faqSchema ? (
-          <section className="sec">
+          <section className="sec" id="faqs">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
             <div className="wrap sv-split-faq">
               <div>

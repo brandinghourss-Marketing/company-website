@@ -81,3 +81,22 @@ a.card:hover .sv-more { color: var(--accent); }
   .sv-grid.g4 { grid-template-columns: repeat(4, 1fr); }
   .sv-card { min-height: 280px; }
 }
+
+/* Free-scroll redesign (Dec 2026): What's Included and How We Work sit side by side, 1 2 3 4 in a row */
+.sv-inc li { flex-direction: column; align-items: flex-start; gap: 12px; min-height: 120px; padding: 20px; }
+.sv-inc .mono { font: 600 28px/1 var(--fh); }
+@media (min-width: 640px) { .sv-inc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .sv-inc { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+.sv-motion { padding: 8px; }
+.sv-motion .svm { border-radius: 16px; }
+.sv-how-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.sv-how-hand { width: clamp(90px, 12vw, 160px); height: auto; margin-bottom: -20px; animation: sv-hand 4s ease-in-out infinite; filter: drop-shadow(0 20px 30px rgba(0,0,0,.55)); }
+@keyframes sv-hand { 0%, 100% { transform: rotateY(-18deg) rotate(-3deg); } 50% { transform: rotateY(18deg) rotate(3deg) translateY(-8px); } }
+.sv-how { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; grid-template-columns: 1fr; counter-reset: none; }
+@media (min-width: 640px) { .sv-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .sv-how { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sv-how li { border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.sv-how-n { font: 600 34px/1 var(--fh); color: var(--accent); }
+.sv-how h3 { font: 600 17px/1.3 var(--fh); margin: 0; }
+.sv-how p { font-size: 14.5px; line-height: 1.55; color: var(--sec); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .sv-how-hand { animation: none; } }

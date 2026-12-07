@@ -1,11 +1,9 @@
 "use client";
-/* FlickStage: the reel-style pinned "flick stage" (port of branding-hours-redesign/src/flick.js + fstage()).
+/* FlickStage: the reel-style "flick stage" (port of branding-hours-redesign/src/flick.js + fstage()).
  *
- * A <section class="fstage"> N x 100svh tall with a sticky 100svh .fs-pin. The step index comes from the scroll
- * position (rAF + passive scroll listener, no scroll-jacking). One wheel flick or swipe lands on the next step
- * through settle(): once scrolling stops inside a pinned stage, finish the move to the next/previous step in the
- * direction the visitor moved. (CSS scroll-snap was tried in the prototype: in Chrome, proximity AND mandatory
- * snapping pulled a single 120 px wheel tick back to the same 100svh step, so one flick never advanced.)
+ * Free-scroll version (owner, Dec 2026): the stage is ONE screen and never pins or holds the page scroll.
+ * Visitors move between steps with the ← → arrows, the dots, a sideways swipe, or the arrow keys on the dots;
+ * scrolling down always just carries on to the next section.
  * On every step change: hand pose crossfade + drift, orbit tiles rotate (active one glows), conic beams rotate,
  * headline words slide up through a mask, sub/info swap, giant numerals slide, counter + dots update, accent changes.
  *
@@ -189,47 +187,25 @@ export default function FlickStage({
     });
   }, []);
 
-  // ----- scroll -> step, settle, ?step=N -----
+  // ----- live mode: one screen, never pinned. Steps change by arrows, dots, a sideways swipe or ?step=N -----
   useEffect(() => {
     const el = secRef.current;
     if (!el || !document.documentElement.classList.contains("flick")) return; // fallback: stacked sections
     setLive(true);
 
-    const stepH = () => el.offsetHeight / n;
-    const topOf = () => el.getBoundingClientRect().top + window.scrollY;
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const r = el.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < -vh || r.top > 2 * vh) return;
-      const h = r.height / n;
-      setStep(Math.max(0, Math.min(n - 1, Math.round(-r.top / h))));
+    // sideways swipe on the stage = next / previous step; vertical swipes stay page scrolling
+    let x0 = 0, y0 = 0, tracking = false;
+    const onTouchStart = (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; tracking = true; };
+    const onTouchEnd = (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) setStep(Math.max(0, Math.min(n - 1, curRef.current + (dx < 0 ? 1 : -1))));
     };
-    // settle: one flick = one step. Input is never blocked or cancelled.
-    let gestureY = window.scrollY, idleT = 0, touching = false;
-    const settle = () => {
-      if (touching) return;
-      const y = window.scrollY, y0 = gestureY, dir = Math.sign(y - y0);
-      gestureY = y;
-      const r = el.getBoundingClientRect(), h = r.height / n, p = -r.top / h;
-      if (p <= 0 || p >= n - 1) return; // stage not pinned
-      const p0 = p - (y - y0) / h; // where this gesture started, in steps
-      let target = dir > 0 ? Math.ceil(p - 0.02) : dir < 0 ? Math.floor(p + 0.02) : Math.round(p);
-      if (dir > 0 && p0 < -0.01) target = Math.floor(p); // entering from above: land on the first step it reached
-      if (dir < 0 && p0 > n - 0.99) target = Math.ceil(p); // entering from below: land on the last step
-      const top = Math.max(0, y + (target - p) * h);
-      if (Math.abs(top - y) > 2) window.scrollTo({ top, behavior: "smooth" });
-    };
-    const idle = () => { clearTimeout(idleT); idleT = setTimeout(settle, 140); };
-    const onTouchStart = () => { touching = true; clearTimeout(idleT); };
-    const onTouchEnd = () => { touching = false; idle(); };
-    const onScroll = () => { idle(); if (!queued) { queued = true; requestAnimationFrame(update); } };
     let rt = 0;
-    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { lineIndex(); placeTiles(ring.current.pos); onScroll(); }, 120); };
-    addEventListener("touchstart", onTouchStart, { passive: true });
-    addEventListener("touchend", onTouchEnd, { passive: true });
-    addEventListener("touchcancel", onTouchEnd, { passive: true });
-    addEventListener("scroll", onScroll, { passive: true });
+    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { lineIndex(); placeTiles(ring.current.pos); }, 120); };
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
     addEventListener("resize", onResize);
 
     lineIndex();
@@ -237,29 +213,23 @@ export default function FlickStage({
     placeTiles(0);
     el.dispatchEvent(new CustomEvent("flick:ready", { bubbles: true, detail: { stage: el, count: n } }));
 
-    // ?step=N&fs=K
+    // ?step=N&fs=K: open the K-th stage on step N and bring it into view
     const q = new URLSearchParams(location.search);
-    let onLoad = null;
     if (q.has("step")) {
       const all = [...document.querySelectorAll(".fstage")];
       const k = Math.max(0, Math.min(all.length - 1, (+q.get("fs") || 1) - 1));
       if (all[k] === el) {
-        const s = Math.max(0, Math.min(n - 1, (+q.get("step") || 1) - 1));
-        const jump = () => { window.scrollTo({ top: Math.max(0, topOf() + s * stepH()), behavior: "instant" }); setStep(s); gestureY = window.scrollY; };
-        jump();
-        if (document.readyState !== "complete") { onLoad = jump; addEventListener("load", jump, { once: true }); }
-      } else update();
-    } else update();
+        setStep(Math.max(0, Math.min(n - 1, (+q.get("step") || 1) - 1)));
+        if (k > 0) el.scrollIntoView({ behavior: "instant", block: "start" });
+      }
+    }
 
     return () => {
-      clearTimeout(idleT); clearTimeout(rt);
+      clearTimeout(rt);
       cancelAnimationFrame(ring.current.raf);
-      removeEventListener("touchstart", onTouchStart);
-      removeEventListener("touchend", onTouchEnd);
-      removeEventListener("touchcancel", onTouchEnd);
-      removeEventListener("scroll", onScroll);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
       removeEventListener("resize", onResize);
-      if (onLoad) removeEventListener("load", onLoad);
     };
   }, [n, setStep, lineIndex, placeTiles]);
 
@@ -274,18 +244,13 @@ export default function FlickStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur, live]);
 
-  const go = (i, smooth) => {
-    const el = secRef.current;
-    if (!el) return;
-    if (live) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY + (i * el.offsetHeight) / n), behavior: smooth ? "smooth" : "instant" });
-    setStep(i);
-  };
+  const go = (i) => setStep(Math.max(0, Math.min(n - 1, i)));
   const dotsKey = (e) => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!d) return;
     e.preventDefault();
     const t = Math.max(0, Math.min(n - 1, curRef.current + d));
-    go(t, true);
+    go(t);
     e.currentTarget.children[t]?.focus();
   };
 
@@ -437,6 +402,9 @@ export default function FlickStage({
             <p className="fs-ctr" aria-hidden="true">
               <b>{nn(cur)}</b> / {String(n).padStart(2, "0")}
             </p>
+            <button className="fs-arr" type="button" aria-label="Previous" disabled={cur === 0} onClick={() => go(cur - 1)}>
+              ←
+            </button>
             <div className="fs-dots" role="group" aria-label={`${label}: steps`} onKeyDown={dotsKey}>
               {steps.map((s, i) => (
                 <button
@@ -445,10 +413,13 @@ export default function FlickStage({
                   type="button"
                   aria-label={`Step ${i + 1}: ${s.title}`}
                   aria-current={i === cur ? "step" : undefined}
-                  onClick={() => go(i, true)}
+                  onClick={() => go(i)}
                 />
               ))}
             </div>
+            <button className="fs-arr" type="button" aria-label="Next" disabled={cur === n - 1} onClick={() => go(cur + 1)}>
+              →
+            </button>
           </div>
         ) : null}
       </div>

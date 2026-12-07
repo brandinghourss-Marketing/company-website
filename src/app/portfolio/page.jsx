@@ -2,12 +2,12 @@
 import Link from "next/link";
 import portfolio from "../../../public/data/portfolio.json";
 import landing from "../../../public/data/landing.json";
-import FlickStage from "@/Components/Flick/FlickStage";
+import WorkRail from "@/Components/Rails/WorkRail";
 import BhIcon from "@/Components/Icons/BhIcon";
 import { WA } from "@/Components/Header/nav-data";
 import Results from "@/Components/Results/Results";
 import WorkCard from "@/Components/Work/WorkCard";
-import { PROJECTS, workSteps } from "@/Components/Work/work";
+import { PROJECTS } from "@/Components/Work/work";
 
 export const metadata = {
   title: "Portfolio | Branding Hours — Our Work & Client Results",
@@ -67,7 +67,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        <FlickStage label="Projects" kind="card" head={<p className="eyebrow">{hero.label}</p>} steps={workSteps()} />
+        <WorkRail head={<p className="eyebrow">{hero.label}</p>} />
 
         <section className="sec">
           <div className="wrap">
