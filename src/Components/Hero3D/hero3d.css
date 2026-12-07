@@ -93,3 +93,8 @@
 @keyframes h3d-spin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
 @keyframes h3d-face{from{transform:rotateY(calc(var(--a) * -1))}to{transform:rotateY(calc(360deg - var(--a)))}}
 .h3d-spot,.h3d-cap{animation-timing-function:linear}
+
+/* no hand (owner, Dec 2026): the spinning glass cube becomes the centrepiece the services orbit */
+.h3d-nohand .h3d-cube{--cs:calc(var(--h3d-s) * .24);align-self:center;margin-top:-4%}
+.h3d-nohand .h3d-face{border-radius:16%}
+.h3d-nohand .h3d-beam{margin-bottom:10%;height:36%}

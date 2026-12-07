@@ -16,7 +16,7 @@ const nn = (i) => String(i + 1).padStart(2, "0");
 
 const CUBE = ["search", "insta", "mega", "code", "pen", "camera"];
 
-export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3, label, hand = "hero-press", cube = CUBE, className = "" }) {
+export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3, label, hand = null, cube = CUBE, className = "" }) {
   const n = items.length;
   const cycle = n * hold;
   const cards = items.some((it) => it.kind);
@@ -29,7 +29,7 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
     `@keyframes h3d-cap-${n}{0%,${p}%{opacity:1;transform:none}${w}%,${w2}%{opacity:0}${p2}%,100%{opacity:1;transform:none}}`;
 
   return (
-    <section className={`h3d${cards ? " h3d-cards" : " h3d-pills"}${className ? " " + className : ""}`} aria-label={label} style={{ "--h3d-n": n, "--h3d-cycle": `${cycle}s` }}>
+    <section className={`h3d${cards ? " h3d-cards" : " h3d-pills"}${hand ? "" : " h3d-nohand"}${className ? " " + className : ""}`} aria-label={label} style={{ "--h3d-n": n, "--h3d-cycle": `${cycle}s` }}>
       <style>{css}</style>
       <div className="wrap h3d-in">
         <div className="h3d-copy">
@@ -93,7 +93,7 @@ export default function Hero3D({ eyebrow, title, sub, cta, jump, items, hold = 3
             <span className="h3d-sparks">
               <i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
             </span>
-            <img className="h3d-hand" src={`/assets/hands/fhand-${hand}.webp`} alt="" width="1000" height="1250" fetchPriority="high" decoding="async" />
+            {hand ? <img className="h3d-hand" src={`/assets/hands/fhand-${hand}.webp`} alt="" width="1000" height="1250" fetchPriority="high" decoding="async" /> : null}
           </HeroTilt>
           <div className="h3d-caps">
             {items.map((it, i) => (
