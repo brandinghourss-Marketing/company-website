@@ -200,3 +200,14 @@ html.flick .fs-dots{flex-direction:row}
   html.flick .fs-dots:has(.fs-dot:nth-child(9)) .fs-dot{width:12px;height:22px}
 }
 html:not(.flick) .fs-arr{display:none}
+
+/* Autoplay (Dec 2026): the active dot carries a ring that fills over the countdown; it restarts on every step
+   change (keyed by the step counter) and freezes while autoplay is held (controls hovered/focused, off screen). */
+.fs-dot{position:relative}
+.fs-ap{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--accent) calc(var(--p,0) * 1%),rgba(190,210,255,.12) 0);
+  -webkit-mask:radial-gradient(closest-side,transparent 72%,#000 76%);mask:radial-gradient(closest-side,transparent 72%,#000 76%);
+  animation:fs-ap linear forwards}
+.fstage[data-auto=hold] .fs-ap{animation-play-state:paused}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+@keyframes fs-ap{from{--p:0}to{--p:100}}

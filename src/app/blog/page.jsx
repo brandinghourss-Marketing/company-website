@@ -50,7 +50,7 @@ export default function BlogIndexPage() {
   return (
     <PageShell>
       <JsonLd data={breadcrumbSchema} />
-      <FlickStage label={blog.hero.title} kind="card" hero steps={steps} />
+      <FlickStage label={blog.hero.title} kind="card" hero steps={steps} autoplay={4000} />
 
       <section className="sec">
         <div className="wrap">

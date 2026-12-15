@@ -2,6 +2,7 @@
 import Link from "next/link";
 import about from "../../../public/data/about.json";
 import FlickStage from "@/Components/Flick/FlickStage";
+import VisionGlobe from "@/Components/Vision/VisionGlobe";
 import BhIcon from "@/Components/Icons/BhIcon";
 import { WA } from "@/Components/Header/nav-data";
 
@@ -36,8 +37,8 @@ const processSteps = process.steps.map((s, i) => ({
 }));
 const processTiles = process.steps.map((_, i) => ({ icon: PROCESS_ICON[i] || "spark", for: [i] }));
 
-// Vision: one line per step, the open hand holding the spark
-const visionSteps = vision.content.map((v, i) => ({ kicker: `Vision · ${nn(i)}`, title: v }));
+// Vision: one line per step; the globe (VisionGlobe) lights one more market per step instead of a hand
+const visionSteps = vision.content.map((v, i) => ({ kicker: `Vision · ${nn(i)}`, title: v, pose: null }));
 
 // the H1 with its one accent word
 function Title({ text, aw }) {
@@ -88,9 +89,18 @@ export default function AboutPage() {
           }
           tiles={processTiles}
           steps={processSteps}
+          autoplay={4000}
         />
 
-        <FlickStage label={vision.title} kind="spark" head={<p className="eyebrow">{vision.title}</p>} steps={visionSteps} />
+        <FlickStage
+          label={vision.title}
+          kind="card"
+          className="fs-vision"
+          head={<p className="eyebrow">{vision.title}</p>}
+          scene={<VisionGlobe />}
+          steps={visionSteps}
+          autoplay={4000}
+        />
 
         <section className="sec">
           <div className="wrap">

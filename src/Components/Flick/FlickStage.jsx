@@ -23,6 +23,9 @@
  *   hero    first thing on the page (eager hand image)
  *   scene   element or (step) => ReactNode: one stage-wide visual instead of per-step visuals. An element such as
  *           <ServiceScene name="seo" /> gets step={current step} injected (function props only work from client parents)
+ *   autoplay  ms between automatic step changes (0 = off). Loops; any manual change (arrow, dot, swipe, key)
+ *             restarts the countdown. Pauses while the stage is off screen, the tab is hidden, the pointer is on
+ *             the scene, or the pointer / keyboard focus is on the controls. Live mode only (so never with prefers-reduced-motion).
  *   label, head (node above the steps), cta (node below), id, className, onStepChange(index, prev)
  * Events (bubble from the section, as in the prototype): 'flick:ready' { count }, 'flick:change' { index, prev }.
  */
@@ -99,6 +102,7 @@ export default function FlickStage({
   id,
   className = "",
   onStepChange,
+  autoplay = 0,
 }) {
   const n = steps.length;
   const K = KIND[kind] || KIND.press;
@@ -109,6 +113,8 @@ export default function FlickStage({
   const [prev, setPrev] = useState(-1);
   const [live, setLive] = useState(false);
   const [tap, setTap] = useState(0);
+  const [inView, setInView] = useState(true);
+  const [hold, setHold] = useState(false);
 
   const secRef = useRef(null);
   const tileRefs = useRef([]);
@@ -233,6 +239,23 @@ export default function FlickStage({
     };
   }, [n, setStep, lineIndex, placeTiles]);
 
+  // ----- autoplay: next step every `autoplay` ms, looping; restarts after every step change -----
+  useEffect(() => {
+    const el = secRef.current;
+    if (!live || !autoplay || !el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting && !document.hidden), { threshold: 0.35 });
+    const onVis = () => setInView(!document.hidden && el.getBoundingClientRect().bottom > 0 && el.getBoundingClientRect().top < innerHeight);
+    io.observe(el);
+    document.addEventListener("visibilitychange", onVis);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", onVis); };
+  }, [live, autoplay]);
+  const playing = live && autoplay > 0 && n > 1 && inView && !hold;
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => setStep((curRef.current + 1) % n), autoplay);
+    return () => clearTimeout(t);
+  }, [playing, cur, tap, autoplay, n, setStep]);
+
   // effects of a step change that live outside React's markup: tile spin, events
   useLayoutEffect(() => {
     if (!live) return;
@@ -244,7 +267,8 @@ export default function FlickStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur, live]);
 
-  const go = (i) => setStep(Math.max(0, Math.min(n - 1, i)));
+  const loop = autoplay > 0;
+  const go = (i) => setStep(loop ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i)));
   const dotsKey = (e) => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!d) return;
@@ -270,6 +294,7 @@ export default function FlickStage({
       id={id}
       className={`fstage${hero ? " is-hero" : ""}${scene ? " has-scene" : ""}${live ? " fs-ready" : ""}${live && !pose ? " no-hand" : ""}${className ? " " + className : ""}`}
       data-kind={kind}
+      data-auto={autoplay > 0 ? (playing ? "play" : "hold") : undefined}
       aria-label={label || undefined}
       style={{ "--n": n, "--i": cur, "--beam": `${beam}deg`, ...(st.accent ? { "--accent": st.accent } : {}) }}
     >
@@ -340,7 +365,11 @@ export default function FlickStage({
             ) : (
               <div className="fs-beams" />
             )}
-            {scene ? <div className="fs-scene">{sceneNode}</div> : null}
+            {scene ? (
+              <div className="fs-scene" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
+                {sceneNode}
+              </div>
+            ) : null}
             <div className="fs-slots">
               {live
                 ? steps.map((s, i) =>
@@ -398,11 +427,17 @@ export default function FlickStage({
           </div>
         </div>
         {n > 1 ? (
-          <div className="fs-count">
+          <div
+            className="fs-count"
+            onPointerEnter={() => setHold(true)}
+            onPointerLeave={() => setHold(false)}
+            onFocus={() => setHold(true)}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}
+          >
             <p className="fs-ctr" aria-hidden="true">
               <b>{nn(cur)}</b> / {String(n).padStart(2, "0")}
             </p>
-            <button className="fs-arr" type="button" aria-label="Previous" disabled={cur === 0} onClick={() => go(cur - 1)}>
+            <button className="fs-arr" type="button" aria-label="Previous" disabled={!loop && cur === 0} onClick={() => go(cur - 1)}>
               ←
             </button>
             <div className="fs-dots" role="group" aria-label={`${label}: steps`} onKeyDown={dotsKey}>
@@ -414,10 +449,12 @@ export default function FlickStage({
                   aria-label={`Step ${i + 1}: ${s.title}`}
                   aria-current={i === cur ? "step" : undefined}
                   onClick={() => go(i)}
-                />
+                >
+                  {loop && i === cur ? <i key={`${tap}-${playing}`} className="fs-ap" style={{ animationDuration: `${autoplay}ms` }} /> : null}
+                </button>
               ))}
             </div>
-            <button className="fs-arr" type="button" aria-label="Next" disabled={cur === n - 1} onClick={() => go(cur + 1)}>
+            <button className="fs-arr" type="button" aria-label="Next" disabled={!loop && cur === n - 1} onClick={() => go(cur + 1)}>
               →
             </button>
           </div>

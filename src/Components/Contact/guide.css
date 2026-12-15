@@ -1,0 +1,90 @@
+/* Contact page: Maya the 3D guide (ContactGuide, GuideDock) + the glossy finish (hero sheen, glossy cards, form). */
+
+/* ---------- hero scene ---------- */
+.cg{position:absolute;inset:0}
+.cg-c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;opacity:0;transform:translate3d(0,4%,0) scale(.97);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.cg.is-ready .cg-c{opacity:1;transform:none}
+.cg-load{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid rgba(0,212,255,.2);border-top-color:#00D4FF;animation:cg-spin 1s linear infinite}
+@keyframes cg-spin{to{transform:rotate(360deg)}}
+/* glossy light sweeping across the stage */
+.cg-gloss{position:absolute;inset:6% 4%;border-radius:50%;pointer-events:none;overflow:hidden;
+  background:radial-gradient(closest-side at 60% 50%,rgba(0,212,255,.2),rgba(79,124,255,.06) 55%,transparent 80%)}
+.cg-gloss::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 49%,rgba(160,235,255,.28) 50%,rgba(255,255,255,.12) 51%,transparent 58%);
+  transform:translateX(-60%);animation:cg-sweep 5.5s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cg-sweep{0%,35%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+
+/* speech bubble */
+.cg-bubble{position:absolute;left:0;top:9%;max-width:min(50%,290px);padding:14px 16px 14px;border-radius:18px 18px 18px 4px;z-index:2;
+  background:linear-gradient(160deg,rgba(120,170,255,.26),rgba(8,24,60,.78));border:1px solid rgba(200,225,255,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -12px 24px -14px rgba(0,212,255,.35),0 20px 40px -18px rgba(0,0,0,.9),0 0 40px -12px rgba(0,212,255,.45);
+  animation:cg-pop .6s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.cg-bubble::before{content:"";position:absolute;inset:0 0 55% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent);pointer-events:none}
+.cg-bubble b{display:block;font:400 15px/1.2 var(--fh);letter-spacing:-.01em;color:#fff;margin-bottom:4px}
+.cg-bubble p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--sec)}
+@keyframes cg-pop{from{opacity:0;transform:translate3d(0,10px,0) scale(.94)}to{opacity:1;transform:none}}
+.cg-acts{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.cg-act{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:7px 12px;border-radius:999px;cursor:pointer;
+  font:500 12.5px/1 var(--fb);color:var(--txt);text-decoration:none;border:1px solid rgba(200,225,255,.28);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));transition:transform .2s,background .2s,border-color .2s}
+.cg-act .ic{width:14px;height:14px}
+.cg-act:hover{transform:translateY(-1px);border-color:#00D4FF;background:rgba(0,212,255,.16)}
+.cg-act.cg-main{color:#021430;border-color:transparent;background:linear-gradient(180deg,#7FE9FF,#00D4FF 45%,#4F7CFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 20px -6px rgba(0,212,255,.7)}
+.cg-act:focus-visible,.gd-btn:focus-visible,.gd-top:focus-visible{outline:2px solid #00D4FF;outline-offset:2px}
+
+@media (max-width:760px){
+  .cg-bubble{max-width:56%;top:4%;padding:10px 12px}
+  .cg-bubble p{display:none}
+  .cg-bubble b{font-size:13px;margin-bottom:6px}
+}
+html:not(.flick) .cg-bubble{position:relative;max-width:none}
+
+/* the hero accent word gets a glossy moving highlight */
+.fs-contact .fs-title .aw{background:linear-gradient(100deg,#4F7CFF 0%,#8B5CF6 30%,#E6F7FF 45%,#00D4FF 55%,#8B5CF6 75%,#4F7CFF 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:cg-shine 4.5s ease-in-out infinite}
+@keyframes cg-shine{0%,20%{background-position:100% 0}70%,100%{background-position:0 0}}
+.fs-contact .fs-arr,.fs-contact .fs-info{position:relative;overflow:hidden}
+.fs-contact .fs-info::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 50%);pointer-events:none}
+
+/* ---------- glossy contact cards + form (ContactSection) ---------- */
+.ip-gloss .ip-ci,.ip-gloss .ip-form{overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,rgba(70,110,200,.26),rgba(6,18,48,.6));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(190,220,255,.06),0 24px 60px -30px rgba(0,0,0,.9)}
+.ip-gloss .ip-ci::before,.ip-gloss .ip-form::before{content:"";position:absolute;inset:0 0 60% 0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.11),transparent)}
+.ip-gloss .ip-ci::after,.ip-gloss .ip-form::after{content:"";position:absolute;top:-50%;bottom:-50%;width:40%;left:-60%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(170,235,255,.16) 45%,rgba(255,255,255,.22) 50%,rgba(170,235,255,.12) 55%,transparent);
+  transform:skewX(-18deg);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.ip-gloss .ip-ci:hover::after{left:130%}
+.ip-gloss .ip-form::after{animation:ip-sweep 7s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes ip-sweep{0%,60%{left:-60%}90%,100%{left:130%}}
+.ip-gloss .ip-ci .tile{background:linear-gradient(180deg,#7FE9FF,#00D4FF 45%,#4F7CFF);color:#021430;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 20px -8px rgba(0,212,255,.8)}
+.ip-gloss .ip-form .btn-primary{position:relative;overflow:hidden;background:linear-gradient(180deg,#8AEBFF,#00D4FF 48%,#4F7CFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 30px -8px rgba(0,212,255,.7)}
+.ip-gloss .ip-form .btn-primary::after{content:"";position:absolute;inset:0 0 50% 0;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);pointer-events:none}
+.ip-gloss .ip-form input,.ip-gloss .ip-form select,.ip-gloss .ip-form textarea{background:linear-gradient(180deg,rgba(1,10,28,.7),rgba(8,26,64,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+/* the glow Maya puts on a section she sends you to */
+.ip-spot{animation:ip-spot 2.4s ease-out}
+.ip-spot .ip-form,.ip-form.ip-spot{border-color:#00D4FF}
+@keyframes ip-spot{0%{filter:drop-shadow(0 0 0 rgba(0,212,255,0))}25%{filter:drop-shadow(0 0 28px rgba(0,212,255,.75))}100%{filter:drop-shadow(0 0 0 rgba(0,212,255,0))}}
+@media (prefers-reduced-motion:reduce){
+  .cg-gloss::after,.ip-gloss .ip-form::after,.fs-contact .fs-title .aw,.ip-spot{animation:none}
+}
+
+/* ---------- dock ---------- */
+.gd{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  opacity:0;transform:translate3d(0,20px,0);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gd.is-on{opacity:1;transform:none;pointer-events:auto}
+.gd-btn{display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;cursor:pointer;color:var(--txt);font:500 14px/1 var(--fb);
+  border:1px solid rgba(200,225,255,.3);background:linear-gradient(160deg,rgba(120,170,255,.3),rgba(8,24,60,.85));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px -12px rgba(0,0,0,.9),0 0 30px -8px rgba(0,212,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.gd-btn img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 35%,#1d4fa8,#061a44);box-shadow:0 0 0 2px #00D4FF,0 0 16px rgba(0,212,255,.6)}
+.gd-btn .ic{width:14px;height:14px;color:#00D4FF}
+.gd.is-on:not(.is-open) .gd-btn img{animation:gd-bob 3.2s ease-in-out infinite}
+@keyframes gd-bob{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-3deg)}}
+.gd-card{width:min(300px,calc(100vw - 36px));padding:16px;border-radius:18px 18px 18px 6px;animation:cg-pop .35s cubic-bezier(.2,.8,.2,1) both;
+  background:linear-gradient(160deg,#1c3b7a,#071a44 70%);border:1px solid rgba(200,225,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 50px -20px rgba(0,0,0,.95)}
+.gd-card b{display:block;font:400 15px/1.2 var(--fh);color:#fff;margin-bottom:2px}
+.gd-card p{margin:0 0 10px;font-size:13px;color:var(--sec)}
+.gd-top{margin-top:10px;background:none;border:0;padding:4px 0;color:var(--sec);font:400 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.gd-top:hover{color:#00D4FF}
+@media (max-width:760px){.gd{left:12px;bottom:12px}.gd:not(.is-open) .gd-btn{padding:4px}.gd:not(.is-open) .gd-btn span,.gd:not(.is-open) .gd-btn .ic{display:none}}
+@media (prefers-reduced-motion:reduce){.gd-btn img{animation:none!important}}

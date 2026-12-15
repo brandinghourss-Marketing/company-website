@@ -8,6 +8,7 @@ import BhIcon from "@/Components/Icons/BhIcon";
 import { WA } from "@/Components/Header/nav-data";
 import { CONTACT, CONTACT_TEXT, SOCIAL_LINKS, SERVICE_OPTIONS } from "./contact-data";
 import "@/Components/InnerPages/inner.css";
+import "./guide.css";
 
 const contactInfo = [
   { label: "Phone", value: CONTACT.phone, href: CONTACT.tel, icon: "phone" },
@@ -26,7 +27,7 @@ export default function ContactSection() {
   }, []);
 
   return (
-    <section className="sec" aria-labelledby="contact-info">
+    <section className="sec ip-gloss" aria-labelledby="contact-info">
       <div className="wrap ip-split">
         {/* Left: contact info */}
         <div>
