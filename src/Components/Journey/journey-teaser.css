@@ -81,3 +81,22 @@
 #journey a.jt-go,#journey a.jt-go:hover{color:#fff}
 #journey .jt-stops a,#journey .jt-stops a:hover,#journey .jt-stops a.on,#journey .jt-stops a:focus-visible{color:#fff}
 body a.jt-pill,body a.jt-pill:hover{color:#EEF3FF}
+/* glass layer: the content sits on a frosted glass panel (the orbs blur behind it), the road is tinted glass, and a slow light sweep runs across */
+.jt-wrap{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(32px,4vw,52px);border-radius:clamp(26px,3vw,40px);
+  background:linear-gradient(155deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 38%,rgba(79,124,255,.06) 70%,rgba(255,79,163,.08) 100%);
+  border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,212,255,.25),inset 0 0 60px rgba(79,124,255,.12),0 30px 80px rgba(1,10,28,.55)}
+.jt-wrap::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 22%),radial-gradient(ellipse 60% 30% at 50% 0%,rgba(255,255,255,.18),transparent 70%)}
+.jt-wrap::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;pointer-events:none;z-index:0;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),rgba(255,255,255,.04),transparent);animation:jt-sweep 9s ease-in-out infinite}
+.jt-wrap>*{position:relative;z-index:1}
+.jt-lane{background:linear-gradient(90deg,rgba(139,92,246,.85) 0%,rgba(255,79,163,.82) 50%,rgba(255,194,26,.85) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 -12px 20px rgba(2,20,48,.38),inset 0 2px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.35),
+    0 0 0 5px rgba(10,42,94,.55),0 0 0 6px rgba(0,212,255,.6),0 0 40px 10px rgba(0,212,255,.2),0 18px 30px rgba(1,10,28,.55)}
+.jt-lane::before{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.08))}
+.jt-stops a{background:radial-gradient(circle at 35% 25%,rgba(120,170,255,.55) 0%,rgba(10,42,94,.75) 55%,rgba(2,20,48,.9) 100%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,212,255,.25),0 4px 12px rgba(1,10,28,.55)}
+@keyframes jt-sweep{0%,55%{left:-60%}100%{left:130%}}
+@media (max-width:640px){.jt-wrap{width:94vw}.jt .jt-h{font-size:clamp(32px,9.4vw,40px)}}
+@media (prefers-reduced-motion:reduce){.jt-wrap::after{animation:none;display:none}}
