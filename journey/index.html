@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nothing happens like magic: the real 0 to 100 of building a brand | Branding Hours</title>
+<meta name="description" content="Nothing happens like magic. Ride the real 0 to 100 journey of building a brand, from the first idea to the day people say your name first, and see how far you have already come.">
+<link rel="canonical" href="https://brandinghours.com/journey/">
+<meta property="og:title" content="Every brand you love started at zero. Where are you on the road?">
+<meta property="og:description" content="The real 0 to 100 journey of building a brand, as an interactive ride. By Branding Hours.">
+<meta property="og:url" content="https://brandinghours.com/journey/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/brand/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,500..700,100,1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14121a;--cream:#fff7e6;--mute:#5a5560;--y:#ffc21a;--b:#2340d8;--r:#f0412a;--pk:#ff4fa3;--mint:#2fd4a0;--pu:#6b4cff;--bh:#229bff;--sc:var(--pk)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:#2a2078;color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s}
+#gl.on{opacity:1}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(30,16,80,.22))}
+.no3d body,.no3d .vig{background:linear-gradient(160deg,#2340d8,#ff4fa3 60%,#ffc21a)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;font-style:normal;font-weight:800;font-variation-settings:"opsz" 96;line-height:1.02;margin:0 0 .4em;letter-spacing:-.025em}
+h1,h2{font-family:"Lilita One","Bricolage Grotesque",system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.06;font-variation-settings:normal}
+a{color:var(--b)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.panelish{background:var(--cream);border:3px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--sc)}
+
+/* header + hud */
+#top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px clamp(12px,3vw,26px)}
+.logo{display:block;background:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 10px}
+.logo img{height:20px;width:auto;display:block}
+.tag{font-size:12px;font-weight:700;color:var(--ink);background:var(--y);border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
+.seg{margin-left:auto;display:flex;border:2px solid var(--ink);border-radius:99px;padding:3px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
+.seg button{border:0;background:none;border-radius:99px;padding:6px 16px;min-height:36px;font-size:14px;font-weight:700;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--pk);color:#fff}
+#score{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:21;pointer-events:none;transition:opacity .5s;display:flex;align-items:center;gap:12px;padding:4px 16px 4px 14px;border-radius:99px;border:2px solid var(--ink);background:var(--y);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+#score b{font:800 30px/1 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;color:var(--ink)}
+#score b small{font-size:.45em;font-weight:700}
+#score p{margin:0;font-size:13px;line-height:1.3;color:var(--ink);font-weight:600}
+#score p span{color:#7a2a00}
+#rail{position:fixed;right:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;transition:opacity .5s}
+#rail::before{content:"";position:absolute;right:17px;top:18px;bottom:18px;width:3px;margin-right:-1px;background:var(--ink)}
+#rail i{position:absolute;right:16px;top:18px;width:3px;height:calc((100% - 36px)*var(--p,0));background:var(--pk)}
+#rail button{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;border:0;background:none;min-height:36px;padding:0;color:var(--ink);font-size:13px;font-weight:700}
+#rail button span{opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap;background:var(--cream);border:2px solid var(--ink);padding:1px 8px;border-radius:8px}
+#rail button:hover span,#rail button.on span{opacity:1;transform:none}
+#rail button em{font:800 13px "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink);background:var(--cream);color:var(--ink);transition:.3s}
+#rail button.done em{background:var(--y)}
+#rail button.on em{background:var(--pk);color:#fff;transform:scale(1.15);box-shadow:3px 3px 0 var(--ink)}
+.hide{opacity:0!important;pointer-events:none}
+
+/* intro */
+#intro{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px clamp(16px,6vw,90px) 90px;--sc:var(--pk)}
+#intro .in{max-width:560px;padding:clamp(20px,3vw,32px)}
+#intro h1{font-size:clamp(44px,6.2vw,82px);line-height:1.1;text-shadow:4px 4px 0 #ff4fa3}
+#intro h1 em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.01em;background:var(--y);padding:0 .12em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#intro .sub{font:italic 600 clamp(19px,2vw,23px)/1.4 "Fraunces",Georgia,serif;color:var(--b);margin:0 0 16px}
+#intro p{margin:0 0 12px;max-width:52ch}
+.pick{margin:22px 0 4px;padding:16px;border:3px solid var(--ink);border-radius:16px;background:#fff}
+.pick h2{font-size:28px;margin:0 0 12px;text-shadow:2px 2px 0 #ffc21a}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who button{min-height:64px;border-radius:14px;border:2px solid var(--ink);background:var(--cream);text-align:left;padding:10px 14px;transition:transform .2s,box-shadow .2s}
+.who button b{display:block;font:800 24px/1.1 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif}
+.who button small{color:var(--mute);font-size:13px}
+.who button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.who button[aria-pressed=true]{background:var(--pk);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.who button[aria-pressed=true] small{color:#fff}
+.pick label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.pick input{width:100%;font:16px "Hanken Grotesk",sans-serif;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);color:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:50px;padding:12px 26px;border-radius:99px;border:3px solid var(--ink);background:var(--y);color:var(--ink);font-weight:800;font-size:16px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* stages */
+.stage{min-height:175vh;display:flex;align-items:center;padding:12vh clamp(18px,6vw,110px)}
+.stage[data-card=r]{justify-content:flex-end}
+.card{width:min(510px,44vw);padding:clamp(20px,3vw,32px)}
+.eyebrow{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;margin-bottom:8px}
+.eyebrow b{font:800 26px/1 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;color:#fff;background:var(--sc);border:2px solid var(--ink);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.card h2{font-size:clamp(32px,3.6vw,46px);text-shadow:3px 3px 0 var(--sc)}
+.shot{font:italic 600 17px/1.45 "Fraunces",Georgia,serif;margin:0 0 14px;color:var(--mute)}
+.card p{margin:0 0 12px}
+.feel{margin:16px 0;padding:14px 16px;border:2px solid var(--ink);background:color-mix(in srgb,var(--sc) 22%,#fff);border-radius:14px}
+.feel span{display:block;font-size:13px;font-weight:800;margin-bottom:2px}
+.feel q{font:italic 600 19px/1.45 "Fraunces",Georgia,serif;quotes:none}
+.asks{margin:16px 0 0}
+.asks h3{font:800 14px "Hanken Grotesk",sans-serif;font-style:normal;margin:0 0 8px}
+.asks ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.asks li{position:relative;padding-left:32px;font-size:16px;line-height:1.45}
+.asks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;border:2px solid var(--ink);background:#fff;transition:background .4s calc(var(--d,0)*1s)}
+.asks li::after{content:"";position:absolute;left:7px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .35s calc(var(--d,0)*1s + .15s) cubic-bezier(.3,1.6,.5,1)}
+.in .asks li::before{background:var(--sc)}
+.in .asks li::after{transform:rotate(45deg) scale(1)}
+.time{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.time span{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:5px 13px;font-size:14px;font-weight:800;background:var(--y);box-shadow:3px 3px 0 var(--ink)}
+.time span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.card ol{margin:0 0 12px;padding-left:22px}
+.card ol li{margin:4px 0}
+.say{margin-top:16px;font:italic 700 21px/1.35 "Fraunces",Georgia,serif}
+.rv{opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:opacity .8s,transform .8s cubic-bezier(.2,1.3,.4,1)}
+.rv.in{opacity:1;transform:none}
+
+/* timeline */
+.band{position:relative;padding:16vh clamp(16px,6vw,90px)}
+.panel{max-width:1100px;margin:0 auto;padding:clamp(22px,4vw,48px)}
+.panel h2{font-size:clamp(36px,5vw,62px);text-shadow:4px 4px 0 var(--sc)}
+.big{font:400 clamp(58px,10vw,132px)/.95 "Lilita One","Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.01em;color:var(--pk);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink);margin:8px 0 14px}
+.lede{max-width:62ch}
+.tl{margin:30px 0 10px;display:grid;gap:12px}
+.tl .ax,.tl .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9em;gap:14px;align-items:center}
+.tl .ax div:nth-child(2){display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mute)}
+.tl .row b{font-weight:800;font-size:15px}
+.tl .row small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.tl .tr{position:relative;height:18px;border-radius:99px;background:#fff;border:2px solid var(--ink)}
+.tl .tr i{position:absolute;top:-2px;bottom:-2px;left:calc(var(--a)/60*100%);width:0;border-radius:99px;background:var(--c,var(--pk));border:2px solid var(--ink);transition:width 1.4s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*1s)}
+.tl.in .tr i{width:max(16px,calc((var(--b) - var(--a))/60*100%))}
+.tl .row>span{font-size:14px;font-weight:800;text-align:right}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* help */
+.svc{margin:28px 0 8px;display:grid;gap:10px}
+.svc .hd,.svc .r{display:grid;grid-template-columns:minmax(0,13em) repeat(8,minmax(0,1fr));gap:6px;align-items:center}
+.svc .hd span{font:800 15px "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;text-align:center}
+.svc .r>b{font-weight:800;font-size:15px}
+.svc .r>i{height:38px;border-radius:10px;background:var(--bh);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,1.2,.4,1) calc(var(--d,0)*1s)}
+.svc.in .r>i{transform:none}
+.svc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.svc-list div{padding:16px;border-radius:16px;border:2px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--bh)}
+.svc-list b{display:block;font:800 22px "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;margin-bottom:4px}
+.svc-list span{font-size:13px;color:#0b5fb0;font-weight:800}
+.svc-list p{margin:6px 0 0;font-size:15px}
+
+/* close */
+#close{position:relative;min-height:110vh;display:grid;place-items:center;text-align:center;padding:18vh clamp(18px,6vw,90px) 12vh;color:#fff;background:linear-gradient(rgba(10,28,85,0),rgba(10,28,85,.85) 22%,#0a1c55 46%,#06123a)}
+#close .in{max-width:760px}
+#close h2{font-size:clamp(46px,8vw,112px);line-height:.95;margin-bottom:.3em;color:#fff;-webkit-text-stroke:3px #14121a;paint-order:stroke fill;letter-spacing:.01em;text-shadow:5px 5px 0 #ff4fa3,10px 10px 0 #14121a}
+#close h2 span{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);transition:.9s cubic-bezier(.2,1.3,.4,1) calc(var(--d)*.09s)}
+#close.in h2 span{opacity:1;transform:none}
+#close p{color:#dfe6ff;font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:0 auto 14px}
+#close .nod{font:italic 600 clamp(20px,2.2vw,26px)/1.4 "Fraunces",Georgia,serif;color:#fff;margin:26px auto}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 32px;border-radius:99px;background:var(--bh);color:#fff;text-decoration:none;font-weight:800;font-size:18px;border:3px solid #fff;box-shadow:6px 6px 0 #fff;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #fff}
+#close img{display:block;width:min(260px,60vw);height:auto;margin:44px auto 10px}
+#close small{display:block;color:#8ea2d9;font-size:13px;margin-top:22px;max-width:60ch;margin-inline:auto}
+#load{position:fixed;right:20px;bottom:20px;z-index:30;font-size:13px;font-weight:700;background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;transition:opacity .6s}
+
+@media (max-width:900px){
+  #rail{top:auto;bottom:auto;transform:none;left:12px;right:12px;top:62px;flex-direction:row;justify-content:space-between;gap:0}
+  #rail::before,#rail i{top:16px;bottom:auto;left:18px;right:18px;width:auto;height:3px;margin:0}
+  #rail i{right:auto;width:calc((100% - 36px)*var(--p,0))}
+  #rail button em{width:30px;height:30px;font-size:12px}
+  #rail button{min-height:44px}
+  #rail button span{display:none}
+  .stage{min-height:190vh;align-items:flex-end;justify-content:center!important;padding:0 14px 12vh}
+  .card{width:100%;box-shadow:6px 6px 0 var(--sc)}
+  #intro{align-items:flex-end;padding-top:44vh}
+  #score{top:110px;left:14px;transform:none;padding:2px 12px}
+  #score b{font-size:24px}
+  #score p{display:none}
+  .tag{display:none}
+  .tl .ax,.tl .row{grid-template-columns:minmax(0,1fr) 7em}
+  .tl .row .tr{grid-column:1/-1;order:3}
+  .tl .ax{display:none}
+  .svc .hd,.svc .r{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .svc .hd b,.svc .r>b{grid-column:1/-1}
+  .svc .r>i{height:24px}
+}
+@media (prefers-reduced-motion:reduce){.rv,#close h2 span,.tl .tr i,.svc .r>i{transition:none}.cue{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div>
+
+<header id="top">
+  <a class="logo" href="/" aria-label="Branding Hours home"><img src="logo-bh-light.png" alt="Branding Hours"></a>
+  <div class="seg" role="group" aria-label="Your founder">
+    <button data-g="m" aria-pressed="false">Him</button>
+    <button data-g="f" aria-pressed="false">Her</button>
+  </div>
+</header>
+
+<nav id="rail" aria-label="Stages"><i></i></nav>
+
+<div id="score" class="hide" aria-live="polite"><b><span id="sn">0</span><small> / 100</small></b><p id="st"></p></div>
+<div id="load">Building the road…</div>
+
+<main>
+<section id="intro" data-k="0">
+  <div class="in panelish">
+    <h1>Nothing happens <em>like magic</em></h1>
+    <p class="sub">The real journey of building a brand from 0 to 100</p>
+    <p>Not in life, and definitely not in business.</p>
+    <p>So, Mr and Mrs Founder, this one is for you. Take a slow walk through how a business actually gets built, from the night the idea first kept you awake to the day people start saying your brand's name without you having to say it first.</p>
+    <p>If you're somewhere in the middle of this road right now, tired and wondering if it's working, walk till the end. You might find you're further along than you think.</p>
+    <div class="pick">
+      <h2>Choose your founder</h2>
+      <div class="who" role="group" aria-label="Choose your founder">
+        <button data-g="m" aria-pressed="false"><b>Him</b><small>Track jacket, curls, beard, big plans</small></button>
+        <button data-g="f" aria-pressed="false"><b>Her</b><small>Orange puffer, purple cap, zero hesitation</small></button>
+      </div>
+      <label for="bn">Name your brand</label>
+      <input id="bn" maxlength="22" placeholder="Your Brand" autocomplete="off">
+      <button class="go" id="start">Start the walk <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+  <div class="cue">Scroll to ride · tap your founder</div>
+</section>
+
+<section class="stage" id="s1" style="--sc:#6b4cff" data-k="1">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>1</b> Stage one · 0 to 5</div>
+    <h2>The idea</h2>
+    <p class="shot">Night. One lamp. A thought that won't let you sleep.</p>
+    <p>It starts small. A thought in the shower, a gap you noticed in your own market, a product you wished existed. You can't stop thinking about it.</p>
+    <div class="feel"><span>What you feel</span><q>Excitement, mixed with a quiet fear. You haven't told many people yet, because saying it out loud makes it real.</q></div>
+    <div class="asks"><h3>What it asks of you</h3><ul>
+      <li style="--d:.2">Courage, more than money</li>
+      <li style="--d:.45">Talking to a few real customers</li>
+      <li style="--d:.7">Writing down who this is for and why they'd care</li>
+      <li style="--d:.95">Choosing a name you'll be proud to say for the next ten years</li>
+    </ul></div>
+    <p class="say">Every big brand you know was once just one person's stubborn idea.</p>
+  </article>
+</section>
+
+<section class="stage" id="s2" style="--sc:#2340d8" data-k="2">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>2</b> Stage two · 5 to 15</div>
+    <h2>Building it with sweat and tears</h2>
+    <p class="shot">Boxes to the ceiling. The calendar flies. The savings jar gets lighter.</p>
+    <p>Now you start executing. With your whole push, your mental peace, your savings, your sweat and, some nights, your tears.</p>
+    <p>You are the founder, the salesperson, the delivery person and the accountant, all before lunch. Family asks when you'll get a "proper job". Friends stop calling because you're always busy.</p>
+    <div class="feel"><span>What you feel</span><q>Tired, but alive. Every small win, a supplier saying yes, a sample that finally looks right, feels huge.</q></div>
+    <div class="asks"><h3>What it asks of you</h3><ul>
+      <li style="--d:.2">Patience and planning</li>
+      <li style="--d:.45">A simple plan on paper: what you'll launch, to whom, with how much money</li>
+      <li style="--d:.7">Going with the flow, without losing the plan</li>
+    </ul></div>
+    <div class="time"><span>3 to 12 months</span></div>
+  </article>
+</section>
+
+<section class="stage" id="s3" style="--sc:#f0412a" data-k="3">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>3</b> Stage three · 15 to 25</div>
+    <h2>Opening the doors</h2>
+    <p class="shot">Fresh paint. A nameplate you checked ten times. The doors swing open.</p>
+    <p>The big day comes. Maybe it's an offline store with fresh paint and a nameplate you checked ten times. Maybe it's your first website, your first step into going digital.</p>
+    <p>You share the link on WhatsApp. Your family orders first. Your college friends post a story.</p>
+    <div class="feel"><span>What you feel</span><q>Pride. Nervousness. A little bit of "what if nobody comes?"</q></div>
+    <div class="asks"><h3>Get the basics right before you shout</h3><ul>
+      <li style="--d:.2">A clear logo and brand look</li>
+      <li style="--d:.4">A website that loads fast on a phone</li>
+      <li style="--d:.6">A Google Business Profile</li>
+      <li style="--d:.8">Honest product photos</li>
+    </ul></div>
+    <div class="time"><span>1 to 3 months to set up properly</span></div>
+  </article>
+</section>
+
+<section class="stage" id="s4" style="--sc:#8a8c94" data-k="4">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>4</b> Stage four · 25 to 35</div>
+    <h2>The silence</h2>
+    <p class="shot">The colour drains. One streetlight. Zero notifications.</p>
+    <p>Nobody warns you about this part. After the launch buzz fades, things go quiet. The website gets a handful of visits. The store has slow afternoons. Your posts get 14 likes, and you know exactly who 9 of them are.</p>
+    <div class="feel"><span>What you feel</span><q>Doubt. Real doubt. You lie awake doing the maths. You wonder if the idea was wrong, if you were wrong.</q></div>
+    <p>Here's the truth: almost nobody makes it overnight. This silence is normal. It is the gap between "we exist" and "people know we exist", and every brand has to cross it.</p>
+    <div class="asks"><h3>What it asks of you</h3><ul>
+      <li style="--d:.2">Don't quit here. A lot of founders give up right here, often just before things start to move</li>
+      <li style="--d:.5">Keep showing up</li>
+      <li style="--d:.7">Keep talking to the few customers you have</li>
+      <li style="--d:.9">Start a small, steady push to marketing</li>
+    </ul></div>
+    <div class="time"><span>Often 3 to 6 months</span></div>
+  </article>
+</section>
+
+<section class="stage" id="s5" style="--sc:#ff7a1a" data-k="5">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>5</b> Stage five · 35 to 50</div>
+    <h2>The first real customers</h2>
+    <p class="shot">A stranger walks up. The phone lights up. The light comes back.</p>
+    <p>Then one day, an order comes from someone you've never met. Not a cousin. Not a friend of a friend. A stranger who found you, liked you and paid you.</p>
+    <p>You'll remember that order for a long time.</p>
+    <div class="feel"><span>What you feel</span><q>Relief, and a rush of hope. Proof that this can work.</q></div>
+    <div class="asks"><h3>A little push to marketing</h3><ul>
+      <li style="--d:.2">Ask happy customers for reviews</li>
+      <li style="--d:.45">Share their stories, with permission</li>
+      <li style="--d:.7">Put money behind what's already working instead of trying everything at once</li>
+    </ul></div>
+    <div class="time"><span>6 to 12 months from launch</span></div>
+  </article>
+</section>
+
+<section class="stage" id="s6" style="--sc:#ff4fa3" data-k="6">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>6</b> Stage six · 50 to 70</div>
+    <h2>Switching on every channel</h2>
+    <p class="shot">Four screens, one by one, wake up in the dark.</p>
+    <p>Now you're ready to be seen properly. One by one, the important pieces come alive:</p>
+    <ol>
+      <li><b>Website</b>, so people have a home to land on and trust.</li>
+      <li><b>SEO</b>, so you show up when someone searches for what you sell.</li>
+      <li><b>Social media</b>, so people see your face, your process and your story every week.</li>
+      <li><b>Paid ads</b>, so you reach the right people faster, once the basics can catch them.</li>
+    </ol>
+    <div class="feel"><span>What you feel</span><q>Busy and a bit overwhelmed. There's a lot to learn, and money is going out before it comes back in.</q></div>
+    <p>Each channel has its own clock. Getting here takes a lot of burning: money, time and sleep. Every brand that's visible today went through the same burn.</p>
+    <div class="time"><span>Ads: 2 to 3 months of testing</span><span>Social: 6 to 12 months</span><span>SEO: 6 to 12 months</span></div>
+  </article>
+</section>
+
+<section class="stage" id="s7" style="--sc:#19b98a" data-k="7">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>7</b> Stage seven · 70 to 85</div>
+    <h2>Polishing, and paying for quality</h2>
+    <p class="shot">Studio lights. Flash. The plain box becomes something people want.</p>
+    <p>First you create. Then you polish, so it becomes something people are drawn to. Better photos and videos. A sharper website. Packaging people want to unbox on camera. Ads that look like they belong to a serious brand.</p>
+    <div class="feel"><span>What you feel</span><q>Hesitation, mostly about money. "Should I really spend this much on a shoot? On a redesign? On ads?"</q></div>
+    <div class="asks"><h3>What it asks of you</h3><ul>
+      <li style="--d:.2">A real budget</li>
+      <li style="--d:.45">Not holding back on what customers actually see</li>
+      <li style="--d:.7">Treating it as an investment, not a liability</li>
+    </ul></div>
+    <p>Spent with a plan, it has a way of paying you back at the right time, even if slowly. You've been patient for so long already. Keep that calm a little longer.</p>
+  </article>
+</section>
+
+<section class="stage" id="s8" style="--sc:#ffc21a" data-k="8">
+  <article class="card panelish rv">
+    <div class="eyebrow"><b>8</b> Stage eight · 85 to 100</div>
+    <h2>When it starts to pay back</h2>
+    <p class="shot">Dawn. The road ends at a tower with your name on top.</p>
+    <p>And then, slowly, it turns. The enquiries come in on days you didn't post anything. Someone tells you they "keep seeing you everywhere". A customer comes back for the third time and brings a friend. You hire your first team member, then your second.</p>
+    <p>Your marketing finally gives you results, because every channel has had the time it needed to grow.</p>
+    <div class="feel"><span>What you feel</span><q>Quiet pride. Not the loud kind. The kind that comes from knowing exactly how hard the road was.</q></div>
+    <div class="asks"><h3>What it asks of you</h3><ul>
+      <li style="--d:.2">Don't switch off what got you here</li>
+      <li style="--d:.45">Keep every channel running, keep improving</li>
+      <li style="--d:.7">Stay ready for the leads and opportunities that now come to you</li>
+    </ul></div>
+    <div class="time"><span>2 to 5 years of steady work</span></div>
+    <p class="say">No magic. Hard work, the right strategy and marketing, given time.</p>
+  </article>
+</section>
+
+<section class="band" id="time" data-k="9">
+  <div class="panel panelish rv" style="--sc:#ff4fa3">
+    <h2>So how long does it really take?</h2>
+    <p class="big">2 to 5 years</p>
+    <p class="lede">That's usually how long it takes a brand to feel truly established in its market. Here's a rough map of where the time goes. These are typical ranges, not promises: your category, city, budget and consistency will move them either way.</p>
+    <div class="tl">
+      <div class="ax"><div></div><div><span>0</span><span>1 year</span><span>2 years</span><span>3 years</span><span>4 years</span><span>5 years</span></div><div></div></div>
+      <div class="row"><b>Idea to first product<small>Research, product, name, money planning</small></b><div class="tr"><i style="--a:3;--b:12;--d:0;--c:#6b4cff"></i></div><span>3 to 12 months</span></div>
+      <div class="row"><b>Brand basics and launch<small>Logo, brand look, website, Google profile</small></b><div class="tr"><i style="--a:1;--b:3;--d:.1;--c:#2340d8"></i></div><span>1 to 3 months</span></div>
+      <div class="row"><b>The silence after launch<small>Showing up daily, talking to early buyers</small></b><div class="tr"><i style="--a:3;--b:6;--d:.2;--c:#8a8c94"></i></div><span>3 to 6 months</span></div>
+      <div class="row"><b>First customers beyond your circle<small>Reviews, word of mouth, a small marketing push</small></b><div class="tr"><i style="--a:6;--b:12;--d:.3;--c:#ff7a1a"></i></div><span>6 to 12 months from launch</span></div>
+      <div class="row"><b>Paid ads becoming efficient<small>Creatives, targeting, landing pages</small></b><div class="tr"><i style="--a:2;--b:3;--d:.4;--c:#ff4fa3"></i></div><span>2 to 3 months of testing</span></div>
+      <div class="row"><b>Social media building a following<small>Regular posting, reels, real stories</small></b><div class="tr"><i style="--a:6;--b:12;--d:.5;--c:#ff4fa3"></i></div><span>6 to 12 months</span></div>
+      <div class="row"><b>SEO bringing steady traffic<small>Content, site health, local search</small></b><div class="tr"><i style="--a:6;--b:12;--d:.6;--c:#19b98a"></i></div><span>6 to 12 months</span></div>
+      <div class="row"><b>Recognised and trusted brand<small>All channels running, steady quality</small></b><div class="tr"><i style="--a:24;--b:60;--d:.7;--c:#ffc21a"></i></div><span>2 to 5 years overall</span></div>
+    </div>
+    <p class="note">Each bar runs from the short end of the typical range to the long end. Some of these run side by side, so they don't simply add up. What matters most is not giving up in the slow months between them.</p>
+  </div>
+</section>
+
+<section class="band" id="help" data-k="9">
+  <div class="panel panelish rv" style="--sc:#229bff">
+    <h2>How Branding Hours walks this road with you</h2>
+    <p class="lede">You don't have to figure out every stage alone. We take care of the marketing side so you can stay focused on your product and your customers. Here's where we fit in:</p>
+    <div class="svc">
+      <div class="hd"><b></b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="r"><b>Branding</b><i style="grid-column:2/5;--d:0"></i></div>
+      <div class="r"><b>Websites and apps</b><i style="grid-column:4/5;--d:.15"></i><i style="grid-column:7/8;--d:.25"></i></div>
+      <div class="r"><b>Social media</b><i style="grid-column:5/9;--d:.35"></i></div>
+      <div class="r"><b>Performance marketing</b><i style="grid-column:6/10;--d:.5"></i></div>
+    </div>
+    <div class="svc-list">
+      <div><b>Branding</b><span>Stages 1 to 3</span><p>Your name, logo, colours and voice, so you look like a brand people can trust from day one.</p></div>
+      <div><b>Websites and apps</b><span>Stages 3 and 6</span><p>Fast, mobile-friendly and built with search in mind, so your online home actually brings in business.</p></div>
+      <div><b>Social media</b><span>Stages 4 to 7</span><p>Regular content, reels and stories that show the people and effort behind your brand, so the silence turns into a conversation.</p></div>
+      <div><b>Performance marketing</b><span>Stages 5 to 8</span><p>Paid ads on Google and Meta, tested and improved month by month, so every rupee you invest has a job to do.</p></div>
+    </div>
+    <p class="lede" style="margin-top:24px">We'll be honest with you about timelines, the way we've been honest here. No overnight-success promises. Just a clear plan, steady work and regular reports on what's moving.</p>
+  </div>
+</section>
+
+<section id="close" data-k="9">
+  <div class="in">
+    <h2 aria-label="Founders don't quit"><span style="--d:0">Founders</span> <span style="--d:1">don't</span> <span style="--d:2">quit</span></h2>
+    <p>If you take one thing from this story, let it be this: slow is not the same as failing. Every brand you admire today once had empty afternoons, quiet launch weeks and nights full of doubt.</p>
+    <p>So keep going. Plan well, give your marketing the time it needs, and invest in it like you believe in your own idea. Because you do. That's why you started.</p>
+    <p class="nod">The road has no shortcut and no free version. Real work takes real time and a real budget, and it pays you back.</p>
+    <p>Wherever you are on this road right now, at 5 or at 70, we'd love to hear your story and help you build what comes next.</p>
+    <p style="margin-top:26px"><a class="cta" href="/contact/">Build your empire with Branding Hours</a></p>
+    <img src="logo-bh-light.png" alt="Branding Hours">
+    <small>The founders are fictional illustrated characters. Timelines are typical ranges, not promises.</small>
+  </div>
+</section>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+{
+  // UI that works with or without 3D
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .18 });
+  document.querySelectorAll('.rv,.tl,.svc,#close').forEach(el => io.observe(el));
+}
+</script>
+<script type="module" src="journey.js?v=1"></script>
+</body>
+</html>
