@@ -12,6 +12,7 @@ import "@/Components/Rails/rails.css";
 import BhIcon, { SERVICE_META } from "@/Components/Icons/BhIcon";
 import Results from "@/Components/Results/Results";
 import FaqList from "@/Components/Accordion/FaqList";
+import JourneyTeaser from "@/Components/Journey/JourneyTeaser";
 
 export const metadata = {
   alternates: {
@@ -90,6 +91,9 @@ export default function Home() {
             { href: "#faq", label: "FAQs" },
           ]}
         />
+
+        {/* 1b. founder journey hook: a bright road band right after the hero; the full ride is /journey/ */}
+        <JourneyTeaser />
 
         {/* 2. vision / statement */}
         <section className="sec" id="vision">
