@@ -66,14 +66,14 @@ export default function Footer() {
           </div>
         </div>
         <div className="hand hand-foot" aria-hidden="true">
-          <img src="/assets/hands/hand-reach-cta.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async" />
+          <img src="/assets/hands/hand-reach-cta-800.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" />
         </div>
       </section>
 
       <div className="wrap fgrid">
         <div className="fbrand">
           <Link className="logo" href="/" aria-label="Branding Hours home">
-            <img src="/assets/brand/logo-bh-light.png" alt="Branding Hours" width="168" height="50" loading="lazy" />
+            <img src="/assets/brand/logo-bh-light-336.webp" alt="Branding Hours" width="168" height="50" loading="lazy" />
           </Link>
           <p>From vision to value</p>
           <div className="socials">

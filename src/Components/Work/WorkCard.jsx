@@ -1,10 +1,12 @@
 // Glass project card: website screenshot (or a letter tile when the site is offline), category, name, description.
+import { workImg } from "@/lib/img";
+
 export default function WorkCard({ p }) {
   const inner = (
     <>
       <div className={`shot${p.image ? "" : " shot-letter"}`}>
         {p.image ? (
-          <img src={p.image} alt={`${p.name} website homepage`} width="960" height="600" loading="lazy" decoding="async" />
+          <img {...workImg(p.image)} sizes="(max-width: 700px) 92vw, 480px" alt={`${p.name} website homepage`} width="960" height="600" loading="lazy" decoding="async" />
         ) : (
           <span className="letter" aria-hidden="true">
             {p.name[0]}

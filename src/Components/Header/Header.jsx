@@ -86,7 +86,7 @@ export default function Header() {
       >
         <div className="wrap head-in">
           <Link className="logo" href="/" aria-label="Branding Hours home">
-            <img src="/assets/brand/logo-bh-light.png" alt="Branding Hours" width="168" height="50" />
+            <img src="/assets/brand/logo-bh-light-336.webp" alt="Branding Hours" width="168" height="50" />
           </Link>
 
           <nav className="pill-nav glass" aria-label="Main">

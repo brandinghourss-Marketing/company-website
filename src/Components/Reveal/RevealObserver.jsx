@@ -49,7 +49,29 @@ export default function RevealObserver() {
         )
       : null;
 
+    // The looping service motion graphics (.svm, SVG + SMIL) run on the main thread even when nobody can see them.
+    // Pause each one while it is off screen and play it again as it comes near: on screen nothing changes, but a
+    // phone no longer animates a dozen hidden graphics while the page loads and scrolls (PageSpeed, Dec 2026).
+    const svgIo = "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              const svg = e.target;
+              if (typeof svg.pauseAnimations !== "function") return;
+              if (e.isIntersecting) svg.unpauseAnimations();
+              else svg.pauseAnimations();
+            }),
+          { rootMargin: "200px 0px" }
+        )
+      : null;
+
     const scan = () => {
+      if (svgIo) {
+        document.querySelectorAll(".svm svg:not([data-pv])").forEach((svg) => {
+          svg.dataset.pv = "";
+          svgIo.observe(svg);
+        });
+      }
       document.querySelectorAll(".reveal:not([data-rv])").forEach((el) => {
         el.dataset.rv = "";
         if (!io) return el.classList.add("in");
@@ -72,7 +94,7 @@ export default function RevealObserver() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    return () => { mo.disconnect(); io?.disconnect(); };
+    return () => { mo.disconnect(); io?.disconnect(); svgIo?.disconnect(); };
   }, []);
 
   return null;

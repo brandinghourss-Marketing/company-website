@@ -62,7 +62,7 @@ export default function PortfolioPage() {
               </div>
             </div>
             <div className="hand hand-hero" aria-hidden="true">
-              <img src="/assets/hands/hand-hold-card.jpg" alt="" width="1000" height="1250" fetchPriority="high" decoding="async" />
+              <img src="/assets/hands/hand-hold-card-800.webp" alt="" width="1000" height="1250" fetchPriority="high" decoding="async" />
             </div>
           </div>
         </section>

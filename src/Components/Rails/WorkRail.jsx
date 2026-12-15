@@ -3,6 +3,7 @@
 // the hand flicks and the cards swing round in 3D. A sideways swipe does the same on phones. Never pins the page.
 import { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "@/Components/Work/work";
+import { workImg } from "@/lib/img";
 import "./rails.css";
 
 const nn = (i) => String(i + 1).padStart(2, "0");
@@ -77,7 +78,7 @@ export default function WorkRail({ head, cta, id }) {
                 aria-hidden={o === 0 ? undefined : "true"}
                 style={{ "--o": o, "--a": a, zIndex: 20 - a, opacity: a > 2 ? 0 : a === 2 ? 0.25 : a === 1 ? 0.55 : 1 }}
               >
-                <img src={q.image} alt={`Project ${nn(i)} website homepage`} width="960" height="600" loading="lazy" decoding="async" />
+                <img {...workImg(q.image)} sizes="(max-width: 568px) 250px, (max-width: 1318px) 44vw, 580px" alt={`Project ${nn(i)} website homepage`} width="960" height="600" loading="lazy" decoding="async" />
                 {o === 0 && flick ? (
                   <span key={flick} className={`wrl-build${dir < 0 ? " back" : ""}`} aria-hidden="true">
                     <span className="wrl-bp">

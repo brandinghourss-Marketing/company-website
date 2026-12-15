@@ -3,6 +3,7 @@
 import Link from "next/link";
 import landing from "../../public/data/landing.json";
 import { hreflangLanguages } from "@/lib/seo";
+import { webp } from "@/lib/img";
 import Hero3D from "@/Components/Hero3D/Hero3D";
 import ServiceMotion from "@/Components/Motion/ServiceMotion";
 import { MOTION_KIND } from "@/Components/Motion/motion-data";
@@ -101,7 +102,7 @@ export default function Home() {
               <p className="lead">{t.description}</p>
             </div>
             <div className="hand hand-side" aria-hidden="true">
-              <img src="/assets/hands/hand-spark.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async" />
+              <img src="/assets/hands/hand-spark-800.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
@@ -175,7 +176,7 @@ export default function Home() {
             <ul className="tools reveal">
               {landing.tools.icons.map((src) => (
                 <li key={src} className="glass">
-                  <img src={src} alt={toolName(src)} loading="lazy" decoding="async" />
+                  <img src={/\.svg$/.test(src) ? src : webp(src, 360)} alt={toolName(src)} loading="lazy" decoding="async" />
                 </li>
               ))}
             </ul>

@@ -49,8 +49,9 @@ jobs:
           cp mail_handler.php out/mail_handler.php
           # which commit is live: https://brandinghours.com/build.txt
           echo "$GITHUB_SHA" > out/build.txt
-          # Hostinger keeps the deployed branch as a Git checkout: never serve its .git folder.
-          printf '%s\n' '# Block access to the Git checkout Hostinger deploys from' 'RedirectMatch 404 /\.git' > out/.htaccess
+          # public/.htaccess (cache lifetimes) is already in out/. Hostinger keeps the deployed branch as a Git checkout:
+          # never serve its .git folder. Append (>>) so the cache rules stay.
+          printf '%s\n' '# Block access to the Git checkout Hostinger deploys from' 'RedirectMatch 404 /\.git' >> out/.htaccess
 
       - name: Publish to the live branch
         run: |
