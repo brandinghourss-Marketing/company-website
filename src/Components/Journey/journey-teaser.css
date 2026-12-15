@@ -1,46 +1,83 @@
-/* Founder journey hook: a loud, colourful break in the dark site, on purpose */
-.jt{position:relative;overflow:hidden;padding:clamp(64px,9vw,120px) 0 clamp(56px,8vw,100px);background:linear-gradient(160deg,#6b4cff 0%,#ff4fa3 55%,#ffc21a 100%);color:#14121a;isolation:isolate}
-.jt::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 85% 80%,rgba(255,255,255,.25),transparent 45%);z-index:-1}
+/* Founder journey hook: the site's navy, blue and cyan (about 60%) with the journey's pink, purple and yellow kept as glossy gradients (about 40%), all under one glass sheen */
+.jt{position:relative;overflow:hidden;padding:clamp(64px,9vw,120px) 0 clamp(56px,8vw,100px);color:#EEF3FF;isolation:isolate;
+  background:
+    radial-gradient(ellipse 55% 60% at 8% 12%,rgba(139,92,246,.55),transparent 62%),
+    radial-gradient(ellipse 50% 55% at 96% 92%,rgba(255,79,163,.42),transparent 60%),
+    radial-gradient(ellipse 34% 40% at 88% 6%,rgba(255,194,26,.26),transparent 62%),
+    radial-gradient(ellipse 60% 50% at 50% 108%,rgba(0,212,255,.30),transparent 62%),
+    radial-gradient(ellipse 45% 45% at 22% 88%,rgba(79,124,255,.40),transparent 62%),
+    linear-gradient(160deg,#021430 0%,#0A2A5E 52%,#13396E 100%)}
+/* glossy finish: a soft top light, a diagonal sheen and a fine highlight line across the band */
+.jt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 26%,transparent 46%),
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 42%,rgba(255,255,255,.02) 50%,transparent 58%)}
+.jt::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:-1;background:linear-gradient(90deg,transparent,rgba(0,212,255,.7),rgba(255,79,163,.7),transparent)}
 .jt .jt-h,.jt .jt-q,.jt-stops a,.jt-go,.jt-tip b,.jt-pill{font-family:var(--jtf),system-ui,sans-serif}
 .jt-wrap{width:min(1180px,92vw);margin:0 auto;text-align:center}
-.jt-eye{display:inline-block;margin:0 0 18px;padding:6px 16px;border:2px solid #14121a;border-radius:99px;background:#fff7e6;font:700 14px/1.2 system-ui,sans-serif;letter-spacing:.02em;box-shadow:3px 3px 0 #14121a;transform:rotate(-2deg)}
-.jt .jt-h{margin:0;font-size:clamp(40px,6.4vw,92px);line-height:1.02;color:#fff;-webkit-text-stroke:3px #14121a;paint-order:stroke fill;text-shadow:5px 5px 0 #14121a;letter-spacing:.01em;font-weight:400}
-.jt-zero{display:inline-block;color:#ffc21a;transform:rotate(-3deg);animation:jt-wob 3s ease-in-out infinite}
-.jt .jt-q{margin:18px 0 10px;font-weight:400;font-size:clamp(26px,3.4vw,44px);line-height:1.1;color:#14121a}
-.jt .jt-sub{max-width:640px;margin:0 auto;text-align:center;font:500 clamp(16px,1.4vw,19px)/1.55 system-ui,sans-serif;color:#1f1a2e}
+.jt-eye{display:inline-block;margin:0 0 18px;padding:7px 18px;border:1px solid rgba(0,212,255,.45);border-radius:99px;color:#EEF3FF;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font:700 14px/1.2 system-ui,sans-serif;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 20px rgba(0,212,255,.18)}
+.jt .jt-h{margin:0;font-size:clamp(40px,6.4vw,92px);line-height:1.04;letter-spacing:.01em;font-weight:400;
+  color:#fff;background:linear-gradient(180deg,#ffffff 0%,#ffffff 48%,#cfe6ff 52%,#9fd4ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(1,10,28,.55)) drop-shadow(0 10px 28px rgba(79,124,255,.45))}
+.jt-zero{display:inline-block;transform:rotate(-3deg);animation:jt-wob 3s ease-in-out infinite;
+  background:linear-gradient(180deg,#fff3b0 0%,#ffc21a 46%,#ff8a3d 54%,#ff4fa3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,79,163,.45))}
+.jt .jt-q{margin:18px 0 10px;font-weight:400;font-size:clamp(26px,3.4vw,44px);line-height:1.1;
+  background:linear-gradient(90deg,#4F7CFF,#00D4FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#00D4FF}
+.jt .jt-sub{max-width:640px;margin:0 auto;text-align:center;font:500 clamp(16px,1.4vw,19px)/1.55 system-ui,sans-serif;color:#A9B6D6}
 .jt-road{margin:40px auto 10px;max-width:1060px}
 .jt-track{position:relative;padding-top:118px}
-.jt-lane{position:relative;height:56px;border-radius:30px;background:#ffd23f;border:3px solid #14121a;box-shadow:0 0 0 6px #ff2f8f,0 0 0 9px #14121a,0 14px 0 9px rgba(20,18,26,.25)}
-.jt-lane::after{content:"";position:absolute;left:28px;right:28px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#fff7e6 0 22px,transparent 22px 40px)}
-.jt-rider{position:absolute;bottom:26px;z-index:2;left:0;width:clamp(80px,9vw,120px);height:auto;filter:drop-shadow(0 10px 6px rgba(20,18,26,.25));animation:jt-ride 16s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+/* the road: glossy pink, purple and yellow lane set in a glass navy rail with a cyan glow */
+.jt-lane{position:relative;height:56px;border-radius:30px;
+  background:linear-gradient(90deg,#8B5CF6 0%,#ff4fa3 50%,#ffc21a 100%);
+  box-shadow:inset 0 -10px 18px rgba(2,20,48,.35),inset 0 2px 0 rgba(255,255,255,.55),
+    0 0 0 5px rgba(10,42,94,.9),0 0 0 6px rgba(0,212,255,.55),0 0 34px 8px rgba(0,212,255,.22),0 18px 30px rgba(1,10,28,.55)}
+.jt-lane::before{content:"";position:absolute;left:14px;right:14px;top:4px;height:42%;border-radius:30px 30px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06))}
+.jt-lane::after{content:"";position:absolute;left:28px;right:28px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 22px,transparent 22px 40px)}
+.jt-rider{position:absolute;bottom:26px;z-index:2;left:0;width:clamp(80px,9vw,120px);height:auto;filter:drop-shadow(0 12px 10px rgba(1,10,28,.55));animation:jt-ride 16s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
 .jt-stops{list-style:none;margin:0;padding:0;position:absolute;left:28px;right:28px;bottom:28px;height:0}
 .jt-stops li{position:absolute;left:var(--x);transform:translate(-50%,-50%)}
-.jt-stops a{display:grid;place-items:center;width:clamp(36px,4vw,46px);height:clamp(36px,4vw,46px);border-radius:50%;background:#fff7e6;border:3px solid #14121a;color:#14121a;text-decoration:none;font-size:clamp(14px,1.4vw,18px);box-shadow:3px 3px 0 #14121a;transition:transform .2s,background .2s}
-.jt-stops a:hover,.jt-stops a.on,.jt-stops a:focus-visible{background:#ff4fa3;color:#fff;transform:translateY(-6px) scale(1.12)}
-.jt .jt-tip{min-height:3.2em;margin:34px auto 0;text-align:center;max-width:560px;font:500 17px/1.5 system-ui,sans-serif}
-.jt-tip b{display:block;font-family:inherit;font-weight:700}
+.jt-stops a{display:grid;place-items:center;width:clamp(36px,4vw,46px);height:clamp(36px,4vw,46px);border-radius:50%;text-decoration:none;font-size:clamp(14px,1.4vw,18px);
+  background:radial-gradient(circle at 35% 25%,#2a5aa8 0%,#0A2A5E 55%,#021430 100%);border:2px solid rgba(0,212,255,.75);color:#fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 12px rgba(1,10,28,.55);transition:transform .2s,background .2s,box-shadow .2s}
+.jt-stops a:hover,.jt-stops a.on,.jt-stops a:focus-visible{background:radial-gradient(circle at 35% 25%,#ffd1ea 0%,#ff4fa3 45%,#8B5CF6 100%);border-color:#fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 22px rgba(255,79,163,.6);transform:translateY(-6px) scale(1.12)}
+.jt .jt-tip{min-height:3.2em;margin:34px auto 0;text-align:center;max-width:560px;font:500 17px/1.5 system-ui,sans-serif;color:#A9B6D6}
+.jt-tip b{display:block;font-family:inherit;font-weight:700;color:#ffc21a}
 .jt-act{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin-top:18px}
-.jt-who{display:inline-flex;padding:5px;border:3px solid #14121a;border-radius:99px;background:#fff7e6;box-shadow:4px 4px 0 #14121a}
-.jt-who button{border:0;background:transparent;padding:10px 20px;border-radius:99px;font:700 16px system-ui,sans-serif;color:#14121a;cursor:pointer}
-.jt-who button[aria-pressed="true"]{background:#14121a;color:#fff}
-.jt-go{display:inline-flex;gap:10px;align-items:center;padding:16px 30px;border-radius:99px;background:#14121a;color:#fff;text-decoration:none;font-size:22px;border:3px solid #14121a;box-shadow:5px 5px 0 #fff7e6;transition:transform .2s,box-shadow .2s}
-.jt-go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #fff7e6}
-.jt-shapes i{position:absolute;border:3px solid #14121a;z-index:-1;animation:jt-float 7s ease-in-out infinite}
-.jt-shapes i:nth-child(1){width:70px;height:70px;border-radius:50%;background:#2fd4a0;left:6%;top:14%}
-.jt-shapes i:nth-child(2){width:54px;height:54px;background:#ffc21a;right:8%;top:10%;transform:rotate(18deg);animation-delay:-2s}
-.jt-shapes i:nth-child(3){width:0;height:0;border:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:60px solid #2340d8;left:12%;bottom:18%;animation-delay:-4s}
-.jt-shapes i:nth-child(4){width:90px;height:90px;border-radius:50%;background:transparent;border:14px solid #fff7e6;outline:3px solid #14121a;right:5%;bottom:22%;animation-delay:-1s}
-.jt-shapes i:nth-child(5){width:40px;height:40px;border-radius:10px;background:#ff2f8f;left:44%;top:6%;animation-delay:-3s}
-.jt-shapes i:nth-child(6){width:26px;height:26px;border-radius:50%;background:#fff7e6;right:30%;top:30%;animation-delay:-5s}
-.jt-pill{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:6px 18px 6px 8px;border-radius:99px;background:linear-gradient(120deg,#ff4fa3,#ffc21a);color:#14121a;border:3px solid #14121a;box-shadow:4px 4px 0 #14121a;text-decoration:none;font-size:17px;transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.jt-who{display:inline-flex;padding:5px;border:1px solid rgba(0,212,255,.4);border-radius:99px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(1,10,28,.4)}
+.jt-who button{border:0;background:transparent;padding:10px 20px;border-radius:99px;font:700 16px system-ui,sans-serif;color:#A9B6D6;cursor:pointer}
+.jt-who button[aria-pressed="true"]{background:linear-gradient(180deg,#7fa0ff 0%,#4F7CFF 50%,#00b8e6 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px rgba(0,212,255,.35)}
+.jt-go{position:relative;overflow:hidden;display:inline-flex;gap:10px;align-items:center;padding:16px 30px;border-radius:99px;color:#fff;text-decoration:none;font-size:22px;
+  background:linear-gradient(120deg,#8B5CF6 0%,#ff4fa3 60%,#ff9a3d 100%);border:1px solid rgba(255,255,255,.45);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(27,20,80,.35),0 10px 30px rgba(255,79,163,.4);transition:transform .2s,box-shadow .2s}
+.jt-go::before{content:"";position:absolute;left:8%;right:8%;top:2px;height:45%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+.jt-go:hover{transform:translateY(-3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(27,20,80,.35),0 16px 40px rgba(255,79,163,.55),0 0 0 4px rgba(0,212,255,.25)}
+/* floating glossy orbs: two in the site's blues, the rest in the journey colours */
+.jt-shapes i{position:absolute;z-index:-1;border-radius:50%;animation:jt-float 7s ease-in-out infinite;box-shadow:inset -6px -8px 16px rgba(2,20,48,.35),0 10px 30px rgba(1,10,28,.35)}
+.jt-shapes i::after{content:"";position:absolute;left:18%;top:10%;width:42%;height:30%;border-radius:50%;background:rgba(255,255,255,.6);filter:blur(2px)}
+.jt-shapes i:nth-child(1){width:70px;height:70px;background:radial-gradient(circle at 35% 30%,#a9f0ff,#00D4FF 45%,#0a6fb8);left:6%;top:14%}
+.jt-shapes i:nth-child(2){width:54px;height:54px;border-radius:14px;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc21a 50%,#e08a00);right:8%;top:10%;transform:rotate(18deg);animation-delay:-2s}
+.jt-shapes i:nth-child(3){width:62px;height:62px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#b9c9ff,#4F7CFF 50%,#1b3aa8);left:12%;bottom:18%;rotate:12deg;animation-delay:-4s}
+.jt-shapes i:nth-child(4){width:90px;height:90px;background:radial-gradient(circle at 35% 30%,#ffd1ea,#ff4fa3 45%,#8B5CF6);right:5%;bottom:22%;animation-delay:-1s}
+.jt-shapes i:nth-child(5){width:40px;height:40px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#e2d4ff,#8B5CF6 55%,#4b2bb5);left:44%;top:6%;animation-delay:-3s}
+.jt-shapes i:nth-child(6){width:26px;height:26px;background:radial-gradient(circle at 35% 30%,#fff,#9fd4ff 60%,#4F7CFF);right:17%;top:40%;animation-delay:-5s}
+.jt-pill{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:6px 18px 6px 8px;border-radius:99px;color:#EEF3FF;text-decoration:none;font-size:17px;
+  background:linear-gradient(180deg,rgba(19,57,110,.92),rgba(2,20,48,.94));border:1px solid rgba(0,212,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 30px rgba(1,10,28,.5),0 0 20px rgba(255,79,163,.25);
+  transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
 .jt-pill.show{transform:none;opacity:1}
 .jt-pill img{width:34px;height:auto}
-.jt-pill b{font-weight:400;background:#14121a;color:#fff;border-radius:99px;padding:2px 8px;margin-left:4px}
+.jt-pill b{font-weight:400;background:linear-gradient(120deg,#8B5CF6,#ff4fa3 60%,#ffc21a);color:#fff;border-radius:99px;padding:2px 9px;margin-left:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 @keyframes jt-ride{0%{left:-1%;transform:rotate(0)}45%{left:calc(100% - clamp(80px,9vw,120px));transform:rotate(2deg)}50%{left:calc(100% - clamp(80px,9vw,120px));transform:scaleX(-1)}95%{left:-1%;transform:scaleX(-1) rotate(2deg)}100%{left:-1%;transform:rotate(0)}}
-@keyframes jt-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -18px;rotate:12deg}}
+@keyframes jt-float{0%,100%{translate:0 0}50%{translate:0 -18px}}
 @keyframes jt-wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg) scale(1.04)}}
-@media (max-width:640px){.jt-track{padding-top:96px}.jt-stops a{width:30px;height:30px;font-size:12px;border-width:2px}.jt-pill{font-size:14px;left:10px;right:10px;justify-content:center}.jt-shapes i:nth-child(n+4),.jt-shapes i:nth-child(1),.jt-shapes i:nth-child(2){display:none}.jt-brk{display:none}}
+@media (max-width:640px){.jt-track{padding-top:96px}.jt-lane{height:48px}.jt-stops{bottom:24px}.jt-stops a{width:30px;height:30px;font-size:12px;border-width:1.5px}.jt-pill{font-size:14px;left:10px;right:10px;justify-content:center}.jt-shapes i:nth-child(n+3),.jt-shapes i:nth-child(1),.jt-shapes i:nth-child(2){display:none}.jt-brk{display:none}}
 @media (prefers-reduced-motion:reduce){.jt-rider,.jt-shapes i,.jt-zero{animation:none}.jt-rider{left:2%}}
 #journey a.jt-go,#journey a.jt-go:hover{color:#fff}
-#journey .jt-stops a{color:#14121a}#journey .jt-stops a:hover,#journey .jt-stops a.on,#journey .jt-stops a:focus-visible{color:#fff}
-body a.jt-pill,body a.jt-pill:hover{color:#14121a}
+#journey .jt-stops a,#journey .jt-stops a:hover,#journey .jt-stops a.on,#journey .jt-stops a:focus-visible{color:#fff}
+body a.jt-pill,body a.jt-pill:hover{color:#EEF3FF}
