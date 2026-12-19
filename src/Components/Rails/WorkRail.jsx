@@ -42,6 +42,16 @@ export default function WorkRail({ head, cta, id }) {
     if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
   };
+  // "Surprise me": the wall whips past a few projects, then stops on one
+  const spin = useRef(0);
+  useEffect(() => () => clearTimeout(spin.current), []);
+  const surprise = () => {
+    clearTimeout(spin.current);
+    let left = 4 + Math.floor(Math.random() * Math.max(1, n - 4)), at = cur;
+    const step = () => { at = (at + 1) % n; setDir(1); setCur(at); if (--left) spin.current = setTimeout(step, 130 + 260 / left); else setFlick((f) => f + 1); };
+    step();
+  };
+  const drag = useRef(null), dragged = useRef(false);
   const p = list[cur];
 
   return (
@@ -54,6 +64,16 @@ export default function WorkRail({ head, cta, id }) {
           ref={stage}
           tabIndex={-1}
           onKeyDown={onKey}
+          onPointerDown={(e) => { if (e.pointerType === "mouse" && !e.button) { drag.current = e.clientX; dragged.current = false; } }}
+          onPointerMove={(e) => {
+            if (drag.current === null) return;
+            const dx = e.clientX - drag.current;
+            if (Math.abs(dx) > 110) { dragged.current = true; drag.current = e.clientX; go(cur + (dx < 0 ? 1 : -1)); }
+          }}
+          onPointerUp={() => { drag.current = null; }}
+          onPointerLeave={() => { drag.current = null; }}
+          onClickCapture={(e) => { if (dragged.current) { e.preventDefault(); e.stopPropagation(); dragged.current = false; } }}
+          onDragStart={(e) => e.preventDefault()}
           onTouchStart={(e) => { const t = e.touches[0]; touch.current = [t.clientX, t.clientY]; }}
           onTouchEnd={(e) => {
             const s = touch.current; touch.current = null;
@@ -96,6 +116,8 @@ export default function WorkRail({ head, cta, id }) {
           <button type="button" className="wrl-arr wrl-next" aria-label="Next project" onClick={() => go(cur + 1)}>→</button>
           <span className="wrl-floor" aria-hidden="true" />
         </div>
+
+        <button type="button" className="btn btn-ghost wrl-shuffle" onClick={surprise}>Surprise me</button>
 
         <div className="wrl-info" aria-live="polite">
           <p className="mono wrl-cat">

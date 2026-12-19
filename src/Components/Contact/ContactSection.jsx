@@ -21,7 +21,12 @@ export default function ContactSection() {
   const serviceSelectRef = useRef(null);
 
   useEffect(() => {
-    const serviceParam = new URLSearchParams(window.location.search).get("service");
+    const query = new URLSearchParams(window.location.search);
+    // ?mix=seo,branding comes from the service mixer: first one goes in the list, all of them in the message
+    const mix = (query.get("mix") || "").split(",").map((v) => SERVICE_OPTIONS.find((o) => o.value === v)).filter(Boolean);
+    const msg = document.getElementById("message");
+    if (mix.length && msg && !msg.value) msg.value = `I'm interested in: ${mix.map((o) => o.label).join("; ")}.\n\n`;
+    const serviceParam = query.get("service") || mix[0]?.value;
     const sel = serviceSelectRef.current;
     if (serviceParam && sel && SERVICE_OPTIONS.some((o) => o.value === serviceParam)) sel.value = serviceParam;
   }, []);

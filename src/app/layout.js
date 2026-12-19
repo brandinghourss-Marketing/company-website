@@ -5,6 +5,7 @@ import Header from "@/Components/Header/Header";
 import Footer from "@/Components/Footer/Footer";
 import SmoothScroll from "@/Components/SmoothScroll/SmoothScroll";
 import RevealObserver from "@/Components/Reveal/RevealObserver";
+import Play from "@/Components/Play/Play";
 
 // Fonts are self-hosted (src/app/fonts/, Google Fonts woff2 files, latin subset) so a build never has to reach
 // fonts.googleapis.com. Variable fonts: one file covers every weight.
@@ -212,6 +213,8 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </SmoothScroll>
+        {/* the skater along the bottom of every page, and cards that lean to the mouse */}
+        <Play />
       </body>
     </html>
   );

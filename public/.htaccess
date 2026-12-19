@@ -1,5 +1,8 @@
 # Served by Hostinger (LiteSpeed). The deploy workflow appends the rule that hides the .git folder.
 
+# Unknown addresses get the site's own "page not found"
+ErrorDocument 404 /404.html
+
 # How long browsers keep files (PageSpeed "Use efficient cache lifetimes", Dec 2026)
 <IfModule mod_headers.c>
   # Scripts, styles and fonts only come from /_next/static/, where every name carries a content hash, so a new

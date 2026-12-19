@@ -3,6 +3,7 @@
 import Link from "next/link";
 import FlickStage from "@/Components/Flick/FlickStage";
 import BhIcon, { SERVICE_META } from "@/Components/Icons/BhIcon";
+import ServiceMixer from "@/Components/Play/ServiceMixer";
 import { Eyebrow, ServiceForm, WaButton } from "./parts";
 import { SERVICES, TOTAL, nn } from "./services-data";
 import landing from "../../../public/data/landing.json";
@@ -86,6 +87,12 @@ export default function ServicesHub() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        <section className="sec" aria-label="Build your mix">
+          <div className="wrap">
+            <ServiceMixer />
           </div>
         </section>
 

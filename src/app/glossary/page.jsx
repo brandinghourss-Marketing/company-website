@@ -2,6 +2,7 @@ import Link from "next/link";
 import glossary from "../../../public/data/glossary.json";
 import FlickStage from "@/Components/Flick/FlickStage";
 import PageShell from "@/Components/InnerPages/PageShell";
+import TermGame from "@/Components/Play/TermGame";
 import JsonLd from "@/Components/InnerPages/JsonLd";
 import BhIcon from "@/Components/Icons/BhIcon";
 import { slugify } from "@/Components/InnerPages/helpers";
@@ -76,6 +77,7 @@ export default function GlossaryPage() {
 
       <section className="sec ip-sec-tight">
         <div className="wrap">
+          <TermGame terms={glossary.terms.map(({ term, slug, category, definition }) => ({ term, slug, category, definition }))} />
           {/* Category jump nav */}
           <nav className="chips ip-gnav" aria-label="Glossary categories">
             {byCategory.map((g) => (

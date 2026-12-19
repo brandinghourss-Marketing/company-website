@@ -4,6 +4,7 @@ import Link from "next/link";
 import FlickStage from "@/Components/Flick/FlickStage";
 import PageShell from "@/Components/InnerPages/PageShell";
 import FaqList from "@/Components/InnerPages/FaqList";
+import FaqSearch from "@/Components/Play/FaqSearch";
 import BhIcon from "@/Components/Icons/BhIcon";
 import { WA } from "@/Components/Header/nav-data";
 import { nn } from "@/Components/InnerPages/helpers";
@@ -33,7 +34,9 @@ export default function FaqAccordion({ data }) {
       <section className="sec" id="all-questions" aria-label={data.title}>
         <div className="wrap narrow">
           <p className="eyebrow">{data.questions.length} questions</p>
-          <FaqList items={data.questions} />
+          <FaqSearch>
+            <FaqList items={data.questions} />
+          </FaqSearch>
           <div className="glass ip-band reveal">
             <h2 className="h-lg">Still have a question? We&apos;re happy to help.</h2>
             <div className="row-btns">

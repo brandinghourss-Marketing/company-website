@@ -6,5 +6,5 @@ export default function ServiceMotion({ slug, kind, className = "", label }) {
   const k = kind || MOTION_KIND[slug] || "seo";
   const uid = k; // same-kind copies share the clip id; its geometry is identical, so that is harmless
   const svg = MOTION[k].replace(/UID/g, uid);
-  return <div className={`svm${className ? " " + className : ""}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} dangerouslySetInnerHTML={{ __html: svg }} />;
+  return <div className={`svm${className ? " " + className : ""}`} data-kind={k} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} dangerouslySetInnerHTML={{ __html: svg }} />;
 }

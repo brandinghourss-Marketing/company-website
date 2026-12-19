@@ -50,18 +50,34 @@ export default function RevealObserver() {
       : null;
 
     // The looping service motion graphics (.svm, SVG + SMIL) run on the main thread even when nobody can see them.
-    // Pause each one while it is off screen and play it again as it comes near: on screen nothing changes, but a
-    // phone no longer animates a dozen hidden graphics while the page loads and scrolls (PageSpeed, Dec 2026).
+    // They all rest on a finished frame and take turns: one plays for 6 seconds, then the next one on screen. The one
+    // under the mouse always plays. So the browser redraws one or two graphics, never a whole row (Dec 2026).
+    const REST = 4.5, TURN = 6000, shown = new Set();
+    let turn = null, hover = null, nextTurn = 0;
+    const play = (svg) => svg?.unpauseAnimations?.();
+    const rest = (svg) => { if (svg && svg !== turn && svg !== hover) svg.pauseAnimations?.(); };
+    const takeTurn = () => {
+      clearTimeout(nextTurn);
+      const row = [...shown], was = turn;
+      turn = reduce || !row.length ? null : row[(row.indexOf(was) + 1) % row.length];
+      if (was !== turn) rest(was);
+      play(turn);
+      if (turn) nextTurn = setTimeout(takeTurn, TURN);
+    };
+    const onOver = (e) => {
+      const svg = e.target.closest?.("a,figure,.card")?.querySelector(".svm svg") || null;
+      if (svg === hover) return;
+      const was = hover; hover = svg; rest(was); if (!reduce) play(svg);
+    };
+    document.addEventListener("pointerover", onOver, { passive: true });
     const svgIo = "IntersectionObserver" in window
       ? new IntersectionObserver(
           (entries) =>
             entries.forEach((e) => {
-              const svg = e.target;
-              if (typeof svg.pauseAnimations !== "function") return;
-              if (e.isIntersecting) svg.unpauseAnimations();
-              else svg.pauseAnimations();
+              if (e.isIntersecting) { shown.add(e.target); if (!turn) takeTurn(); }
+              else { shown.delete(e.target); if (turn === e.target) takeTurn(); }
             }),
-          { rootMargin: "200px 0px" }
+          { threshold: 0.5 }
         )
       : null;
 
@@ -69,6 +85,8 @@ export default function RevealObserver() {
       if (svgIo) {
         document.querySelectorAll(".svm svg:not([data-pv])").forEach((svg) => {
           svg.dataset.pv = "";
+          svg.pauseAnimations?.();
+          svg.setCurrentTime?.(REST);
           svgIo.observe(svg);
         });
       }
@@ -94,7 +112,7 @@ export default function RevealObserver() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    return () => { mo.disconnect(); io?.disconnect(); svgIo?.disconnect(); };
+    return () => { clearTimeout(nextTurn); document.removeEventListener("pointerover", onOver); mo.disconnect(); io?.disconnect(); svgIo?.disconnect(); };
   }, []);
 
   return null;

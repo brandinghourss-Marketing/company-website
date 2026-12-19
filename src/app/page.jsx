@@ -92,7 +92,7 @@ export default function Home() {
           ]}
         />
 
-        {/* 1b. founder journey hook: a bright road band right after the hero; the full ride is /journey/ */}
+        {/* 1b. founder road: a bright band right after the hero; the full ride is /journey/ */}
         <JourneyTeaser />
 
         {/* 2. vision / statement */}
